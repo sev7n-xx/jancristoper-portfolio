@@ -35,6 +35,7 @@ js/
   content.js                name, initials, school, city, country, time zone
   components.js             <site-logo> and <site-portrait>
   nav.js                    progress line, hide/show on scroll, active link, mobile menu
+  motion.js                 scroll reveals, parallax, custom cursor, page transition
   hero.js                   entry animation and the live local time
 public/
   brand/logo/               the logo as supplied + the White and Navy treatments
@@ -109,7 +110,7 @@ Everything lives in `js/projects.js` (read the comment at the top). Each project
 
 - **Email address:** on the large link in `index.html` (search for `data-copy-email`). It appears three times: the `href`, `data-copy-email` and the visible text.
 - **"Currently" block, social links, form endpoint:** `js/contact-data.js`.
-- **The form** checks each field as the visitor leaves it. With `formEndpoint` empty (the current setting) it opens the visitor's email app with the message written. Paste a Formspree address into `formEndpoint` and it sends for real, shows a thank-you on success and a visible error message on failure. A hidden spam-trap field (`_gotcha`) is already in the form; messages that fill it are ignored.
+- **The form** checks each field as the visitor leaves it. With `formEndpoint` empty (the current setting) it opens the visitor's email app with the message written. The form sends through Formspree (set in `formEndpoint`). It sends for real, shows a thank-you on success and a visible error message on failure. A hidden spam-trap field (`_gotcha`) is already in the form; messages that fill it are ignored.
 - **Footer:** links and the year are plain HTML at the bottom of `index.html`.
 
 ## SEO and sharing
@@ -149,3 +150,16 @@ Everything lives in `js/projects.js` (read the comment at the top). Each project
 pip install pillow
 python3 tools/build-brand-assets.py
 ```
+
+
+## Motion polish (css/components/motion.css + js/motion.js)
+
+Effects only: no colour, font, size or position was changed. Delete the `motion.css` link and the `motion.js` script from `index.html` and `project.html` and the site is exactly as it was before.
+
+- **Reveals:** headings rise word by word, section labels draw their rule, project cards rise with the image wiped in bottom to top, form rows / footer rows / hairlines rise or draw. Items arriving together are staggered by `--stagger`.
+- **Parallax:** hero copy and portrait, About portrait, project numbers. Off below 768px.
+- **Cursor:** desktop mouse only. A 10px Navy dot; a 36px ring over links; a 48px "View" disc over project images; white on Navy surfaces; hidden over form fields.
+- **Page transition:** a Navy panel between `index.html` and `project.html`.
+- **Hover:** buttons press in, neighbouring nav / footer / social links step back, the project "View Project" bar slides up and the title leans in, other cards soften while one is hovered.
+- **Reduced motion:** `motion.js` does nothing at all, so those visitors see the page exactly as before.
+- Easing, distance and stagger live in `css/tokens.css` (`--ease-out`, `--rise`, `--stagger`, `--cursor-*`).

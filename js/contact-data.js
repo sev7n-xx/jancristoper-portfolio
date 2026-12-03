@@ -8,8 +8,11 @@
                   remove it, or set its url to '' and it will not be shown.
    formEndpoint   where the contact form sends its message.
                     ''  (empty)  the form opens the visitor's email app with
-                                 the message already written, addressed to you.
-                                 It needs no server. THIS IS THE CURRENT SETTING.
+                                 the message already written. Many visitors have
+                                 no email app set up, so nothing arrives.
+                    'https://formspree.io/f/xxxxxxx'
+                                 sends for real through Formspree.
+                                 THIS IS THE CURRENT SETTING.
                     'https://formspree.io/f/xxxxxxx'
                                  paste your Formspree form address between the
                                  quotes and the message is sent for real,
@@ -25,10 +28,10 @@
 window.CONTACT = {
   availability: 'Open to projects',
   replyTime: 'Typically replies within 24 hours',
-  // TODO: paste your Formspree address here, e.g. 'https://formspree.io/f/abcdwxyz'
-  formEndpoint: '',
+  // Sends the message through Formspree to the email set on your Formspree form.
+  formEndpoint: 'https://formspree.io/f/meakjkwe',
   socials: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jancristoper-paulasa-80127340a' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jancristoper-formentera-80127340a' },
     { label: 'Instagram', url: 'https://www.instagram.com/emn.jan_' },
     { label: 'GitHub', url: 'https://github.com/sev7n-xx' }
   ]

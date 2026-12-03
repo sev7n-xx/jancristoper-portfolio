@@ -51,7 +51,7 @@
    (and wraps round to the first after the last).
    ========================================================================== */
 
-window.PROJECTS_ALL_URL = '#work'; // where "View all projects" goes (e.g. your GitHub)
+window.PROJECTS_ALL_URL = '#projects'; // where "View all projects" goes (e.g. your GitHub)
 
 window.CATEGORIES = ['Web', 'Tools'];
 
@@ -123,7 +123,7 @@ window.PROJECTS = [
     url: 'project.html?slug=techspartan-pc-builder',
     study: {
       summary: 'A website that turns a budget and a few preferences into a balanced PC build, and warns when one part would hold back another.',
-      client: 'BatStateU JPLPC Malvar (class project)',
+      client: 'BatStateU JPLPC Malvar',
       role: 'Developer',
       built: 'I built the single-page site, the builder form and the plain JavaScript recommendation script, then added example builds, a parts guide, FAQ, privacy and terms pages, a members page, a loading screen and a chat helper.',
       tools: 'HTML, CSS, JavaScript',

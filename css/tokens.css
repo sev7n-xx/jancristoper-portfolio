@@ -73,6 +73,12 @@
   --dur-base: 400ms;
   --dur-slow: 600ms;
   --dur-slower: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* long, soft landing: reveals and wipes (css/components/motion.css) */
+  --rise: 24px;                               /* how far a revealed item travels up */
+  --stagger: 90ms;                            /* gap between items that arrive together */
+  --cursor-dot: 10px;                         /* custom cursor (js/motion.js), pointer devices only */
+  --cursor-link: 36px;
+  --cursor-view: 48px;
 
   /* ---- Brand asset rules -------------------------------------------------- */
   --logo-ratio: 209 / 300;   /* width / height of the supplied logo file */

@@ -240,8 +240,12 @@
       signal: controller ? controller.signal : undefined
     })
       .then(function (response) {
-        if (!response.ok) throw new Error('Not sent');
-        showSuccess(data.name, true);
+        return response.json().catch(function () { return {}; }).then(function (result) {
+          // Formspree answers 200 with JSON; a refusal is a non-200
+          var refused = result && (result.success === false || result.success === 'false');
+          if (!response.ok || refused) throw new Error('Not sent');
+          showSuccess(data.name, true);
+        });
       })
       .catch(function () {
         setStatus('Sorry, that did not send. Please try again, or write to me at ' + EMAIL + '.', true);

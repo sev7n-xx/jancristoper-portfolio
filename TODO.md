@@ -4,8 +4,8 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 
 ## Must do before launch
 1. **Domain**: run `python3 tools/set-domain.py https://yourdomain.com` (your custom domain or your *.netlify.app address). Until then canonical, share tags, JSON-LD, robots.txt and sitemap.xml contain the stand-in `https://TODO-your-domain.example`.
-2. **Formspree**: paste your real form address into `formEndpoint` in `js/contact-data.js`. Empty = the form opens the visitor's email app (works, but less smooth).
-3. **Résumé PDF**: it still says "nine-student group project", "Group 4 (9 students)" and "a team of nine", and lists "student team" roles. Re-export it without team size, in first person about your own parts (see the notes in the chat reply).
+2. **Form email**: done (Formspree). Send a test message from the live site and confirm it reaches your Gmail (check Spam).
+3. **Résumé PDF**: re-exported without team size, with every project written as a course project. Check the "Open to internship opportunities" line in Profile and change it if it is not what you want.
 
 ## Project links and facts (js/projects.js, search "TODO")
 4. GitHub address for each of the 4 projects (empty buttons are hidden until filled).

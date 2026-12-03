@@ -1,0 +1,380 @@
+/* ==========================================================================
+   MOTION POLISH (js/motion.js)
+   Only effects live here: nothing in this file changes a colour, a font, a
+   size or a position once an animation has finished.
+
+   Hidden start states only apply when `.m-on` is on <html>. motion.js adds it,
+   and does not add it for people who asked for reduced motion, so for them the
+   page is exactly as it was before.
+   ========================================================================== */
+
+/* ---- 1. Scroll reveals ------------------------------------------------------
+   motion.js marks elements with data-m="label | words | rise | card | draw" and
+   adds .is-in when they scroll into view. --d is the stagger delay it sets. */
+
+/* rise: fade and move up */
+.m-on [data-m='rise'] {
+  opacity: 0;
+  transform: translateY(var(--rise));
+  transition:
+    opacity var(--dur-slower) var(--ease-out) var(--d, 0ms),
+    transform var(--dur-slower) var(--ease-out) var(--d, 0ms);
+}
+
+.m-on [data-m='rise'].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* draw: a hairline that draws in from the left */
+.m-on [data-m='draw'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1400ms var(--ease-out) var(--d, 0ms);
+}
+
+.m-on [data-m='draw'].is-in {
+  transform: none;
+}
+
+/* label: the numeral and text fade up, the rule draws between them */
+.m-on [data-m='label'] .section-label__numeral,
+.m-on [data-m='label'] .section-label__text {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--d, 0ms),
+    transform var(--dur-slow) var(--ease-out) var(--d, 0ms);
+}
+
+.m-on [data-m='label'] .section-label__text {
+  transition-delay: calc(var(--d, 0ms) + 160ms);
+}
+
+.m-on [data-m='label'] .section-label__rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out) calc(var(--d, 0ms) + 80ms);
+}
+
+.m-on [data-m='label'].is-in .section-label__numeral,
+.m-on [data-m='label'].is-in .section-label__text,
+.m-on [data-m='label'].is-in .section-label__rule {
+  opacity: 1;
+  transform: none;
+}
+
+/* words: every word of a heading rises out of its own line.
+   The clip only cuts the bottom edge, with spare room on the other sides so
+   tall capitals and italic overhang are never trimmed. */
+.m-word {
+  display: inline-block;
+  clip-path: inset(-0.3em -0.3em -0.15em -0.3em);
+}
+
+.m-word__in {
+  display: inline-block;
+}
+
+.m-on .m-word__in {
+  transform: translateY(130%);
+  transition: transform 1000ms var(--ease-out) calc(var(--d, 0ms) + var(--w, 0) * 55ms);
+}
+
+.m-stuck {
+  font-style: normal; /* it sat outside the <em>, so it stays upright */
+}
+
+.m-on .m-punct {
+  opacity: 0;
+  transition: opacity var(--dur-slower) var(--ease-out) calc(var(--d, 0ms) + var(--w, 0) * 55ms);
+}
+
+.m-on .is-in .m-word__in,
+.m-on .about.is-in .m-word__in {
+  transform: none;
+}
+
+.m-on .is-in .m-punct,
+.m-on .about.is-in .m-punct {
+  opacity: 1;
+}
+
+/* card: a project card rises, its image is wiped in from the bottom and settles */
+.m-on .work-card[data-m='card'] .work-card__link {
+  opacity: 0;
+  transform: translateY(var(--rise));
+  transition:
+    opacity var(--dur-slower) var(--ease-out) var(--d, 0ms),
+    transform var(--dur-slower) var(--ease-out) var(--d, 0ms);
+}
+
+.m-on .work-card[data-m='card'].is-in .work-card__link {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- 2. Image reveals (clip-path wipe, bottom to top, plus a slow settle) ---- */
+
+.work-card__img {
+  clip-path: inset(0);
+  transition:
+    transform 1100ms var(--ease-out),
+    scale 1600ms var(--ease-out) var(--d, 0ms),
+    clip-path 1200ms var(--ease-out) var(--d, 0ms);
+}
+
+.m-on .work-card[data-m='card']:not(.is-in) .work-card__img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.12;
+}
+
+/* hero portrait: starts after the hero text, like the rest of the entry */
+.js .hero .site-portrait__media {
+  clip-path: inset(0);
+  transition: clip-path 1400ms var(--ease-out) 1250ms;
+}
+
+.js .hero:not(.is-in) .site-portrait__media {
+  clip-path: inset(100% 0 0 0);
+}
+
+.js .hero .site-portrait__img {
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    filter var(--dur-slow) var(--ease),
+    scale 2000ms var(--ease-out) 1250ms;
+}
+
+.js .hero:not(.is-in) .site-portrait__img {
+  scale: 1.12;
+}
+
+/* About portrait: wiped in when the section arrives (js/about.js adds .is-in) */
+.about .site-portrait__media {
+  clip-path: inset(0);
+  transition: clip-path 1400ms var(--ease-out) 150ms;
+}
+
+.about .site-portrait__img {
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    filter var(--dur-slow) var(--ease),
+    scale 1800ms var(--ease-out) 150ms;
+}
+
+.m-on .about:not(.is-in) .site-portrait__media {
+  clip-path: inset(100% 0 0 0);
+}
+
+.m-on .about:not(.is-in) .site-portrait__img {
+  scale: 1.12;
+}
+
+/* ---- 3. Page entrance: the navigation bar's contents ------------------------ */
+@keyframes m-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.js .nav__inner,
+.js .case-top__inner {
+  animation: m-fade-down 900ms var(--ease-out) 150ms backwards;
+}
+
+/* ---- 4. Hover and press ------------------------------------------------------ */
+
+/* buttons: a small press, on top of the existing fill change */
+.btn {
+  transition:
+    background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease),
+    transform 200ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* link groups: the link you are on stays, its neighbours step back */
+  .nav__list .text-link,
+  .footer__links .text-link,
+  .contact__socials .text-link {
+    transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav__list:hover .text-link:not(:hover),
+  .footer__links:hover .text-link:not(:hover),
+  .contact__socials:hover .text-link:not(:hover) {
+    opacity: 0.5;
+  }
+
+  .contact__socials .text-link:hover,
+  .contact__socials .text-link:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  /* project card: the "View Project" bar slides up instead of only fading */
+  .work-card__bar {
+    transform: translateY(100%);
+    transition:
+      opacity var(--dur-base) var(--ease),
+      transform var(--dur-slow) var(--ease-out);
+  }
+
+  .work-card__link:hover .work-card__bar,
+  .work-card__link:focus-visible .work-card__bar {
+    transform: none;
+  }
+
+  /* project card: the title leans in a little */
+  .work-card__title {
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .work-card__link:hover .work-card__title,
+  .work-card__link:focus-visible .work-card__title {
+    transform: translateX(6px);
+  }
+
+  /* the other cards soften while one is hovered */
+  .work-card {
+    transition: opacity 500ms var(--ease);
+  }
+
+  @supports selector(:has(*)) {
+    .work__grid:has(.work-card__link:hover) .work-card:not(:hover) {
+      opacity: 0.6;
+    }
+  }
+}
+
+/* ---- 5. Custom cursor (pointer devices only; js/motion.js builds it) --------
+   The normal cursor stays everywhere except over project images, where the
+   disc says "View". It hides over form fields. */
+.m-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.m-cursor-on .m-cursor {
+  opacity: 1;
+}
+
+.m-cursor.is-gone,
+.m-cursor[data-state='hidden'] {
+  opacity: 0;
+}
+
+.m-cursor__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--cursor-dot);
+  height: var(--cursor-dot);
+  border: var(--hairline-width) solid transparent;
+  border-radius: 50%;
+  background: var(--navy);
+  transform: translate(-50%, -50%);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    height var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease),
+    scale 200ms var(--ease-out);
+}
+
+.m-cursor__label {
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin-right: -0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+
+.m-cursor[data-state='link'] .m-cursor__dot {
+  width: var(--cursor-link);
+  height: var(--cursor-link);
+  background: transparent;
+  border-color: var(--navy);
+}
+
+.m-cursor[data-state='view'] .m-cursor__dot {
+  width: var(--cursor-view);
+  height: var(--cursor-view);
+}
+
+.m-cursor[data-state='view'] .m-cursor__label {
+  opacity: 1;
+}
+
+.m-cursor.is-down .m-cursor__dot {
+  scale: 0.85;
+}
+
+/* on Navy and Midnight surfaces the cursor turns white */
+.m-cursor.is-light .m-cursor__dot {
+  background: var(--white);
+}
+
+.m-cursor.is-light[data-state='link'] .m-cursor__dot {
+  background: transparent;
+  border-color: var(--white);
+}
+
+.m-cursor.is-light .m-cursor__label {
+  color: var(--navy);
+}
+
+.m-cursor-on .work-card__media {
+  cursor: none;
+}
+
+/* ---- 6. Page transition: a Navy panel between index and project pages ------- */
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--navy);
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+/* leaving: rises from the bottom and covers the page */
+html.m-leaving::after {
+  visibility: visible;
+  transform: none;
+  transition: transform 650ms var(--ease-out);
+}
+
+/* arriving: already covering the page (set before first paint by the head script) */
+html.m-arriving::after {
+  visibility: visible;
+  transform: none;
+}
+
+/* then it lifts away upward */
+html.m-exit::after {
+  visibility: visible;
+  transform: translateY(-100%);
+  transition: transform 750ms var(--ease-out);
+}

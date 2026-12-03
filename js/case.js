@@ -87,8 +87,8 @@
     var missing = container('case-intro');
     missing.appendChild(el('h1', 'case-intro__title', 'Project not found'));
     var back = el('p', 'case-intro__summary');
-    var link = el('a', 'text-link', 'Back to all work');
-    link.href = 'index.html#work';
+    var link = el('a', 'text-link', 'Back to all projects');
+    link.href = 'index.html#projects';
     back.appendChild(link);
     missing.appendChild(back);
     root.appendChild(missing);
