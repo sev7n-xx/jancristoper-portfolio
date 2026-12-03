@@ -2,27 +2,27 @@
 <!-- When you add a project in js/projects.js, add its project.html?slug=... line here too. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://TODO-your-domain.example/</loc>
+    <loc>https://jancristoper-portfolio.netlify.app/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://TODO-your-domain.example/project.html?slug=e-barangay</loc>
+    <loc>https://jancristoper-portfolio.netlify.app/project.html?slug=e-barangay</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://TODO-your-domain.example/project.html?slug=techspartan-pc-builder</loc>
+    <loc>https://jancristoper-portfolio.netlify.app/project.html?slug=techspartan-pc-builder</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://TODO-your-domain.example/project.html?slug=e-barangay-desktop</loc>
+    <loc>https://jancristoper-portfolio.netlify.app/project.html?slug=e-barangay-desktop</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://TODO-your-domain.example/project.html?slug=red-spartans-bulletin-prototype</loc>
+    <loc>https://jancristoper-portfolio.netlify.app/project.html?slug=red-spartans-bulletin-prototype</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>

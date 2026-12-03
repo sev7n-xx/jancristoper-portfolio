@@ -3,7 +3,7 @@
 Nothing below was invented. Each item is marked TODO in the code where it belongs.
 
 ## Must do before launch
-1. **Domain**: run `python3 tools/set-domain.py https://yourdomain.com` (your custom domain or your *.netlify.app address). Until then canonical, share tags, JSON-LD, robots.txt and sitemap.xml contain the stand-in `https://TODO-your-domain.example`.
+1. **Domain**: done. Set to https://jancristoper-portfolio.netlify.app. If your real Netlify address or custom domain is different, find-and-replace that address in index.html, project.html, robots.txt and sitemap.xml.
 2. **Form email**: done (Formspree). Send a test message from the live site and confirm it reaches your Gmail (check Spam).
 3. **Résumé PDF**: re-exported without team size, with every project written as a course project. Check the "Open to internship opportunities" line in Profile and change it if it is not what you want.
 
