@@ -1,0 +1,288 @@
+/* ==========================================================================
+   CONTACT
+   1. click-to-copy on the large email link
+   2. the "Currently" block: availability, live local time, reply time, links
+   3. the form: inline validation, then send, then a calm thank-you
+
+   The text for the "Currently" block comes from js/contact-data.js.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var section = document.querySelector('.contact');
+  if (!section) return;
+
+  var SITE = window.SITE || {};
+  var CONTACT = window.CONTACT || {};
+
+  // a small helper that makes an element, like the other section scripts
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  /* ============================================================ 1. COPY */
+
+  var emailLink = section.querySelector('[data-copy-email]');
+  var copiedLabel = section.querySelector('[data-copied]');
+  var EMAIL = emailLink ? emailLink.getAttribute('data-copy-email') : '';
+  var copiedTimer = null;
+
+  function showCopied() {
+    copiedLabel.textContent = 'Copied';
+    window.clearTimeout(copiedTimer);
+    copiedTimer = window.setTimeout(function () {
+      copiedLabel.textContent = '';
+    }, 2200);
+  }
+
+  if (emailLink && copiedLabel && EMAIL) {
+    emailLink.addEventListener('click', function (event) {
+      // No clipboard here? Do nothing special: the link opens the email app.
+      if (!navigator.clipboard) return;
+
+      event.preventDefault();
+      navigator.clipboard.writeText(EMAIL).then(showCopied, function () {
+        // copying was refused, so fall back to opening the email app
+        window.location.href = 'mailto:' + EMAIL;
+      });
+    });
+  }
+
+  /* ========================================================= 2. CURRENTLY */
+
+  var availability = section.querySelector('[data-availability]');
+  var replyTime = section.querySelector('[data-reply-time]');
+  var socials = section.querySelector('[data-socials]');
+
+  if (availability) availability.textContent = CONTACT.availability || '';
+  if (replyTime) replyTime.textContent = CONTACT.replyTime || '';
+
+  // the social links
+  if (socials) {
+    (CONTACT.socials || []).forEach(function (item) {
+      if (!item.url) return; // an empty url means "do not show this one"
+
+      var li = el('li');
+      var link = el('a', 'text-link', item.label);
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.appendChild(el('span', 'visually-hidden', ' (opens in a new tab)'));
+
+      li.appendChild(link);
+      socials.appendChild(li);
+    });
+  }
+
+  // the live local time (same idea as the hero's clock)
+  var clock = section.querySelector('[data-contact-clock]');
+  var place = section.querySelector('[data-contact-place]');
+
+  if (place) place.textContent = SITE.city || SITE.country || '';
+
+  if (clock) {
+    var formatter;
+    try {
+      formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: SITE.timeZone || undefined,
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    } catch (error) {
+      formatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+
+    var tick = function () {
+      var now = new Date();
+      clock.textContent = formatter.format(now);
+      clock.setAttribute('datetime', now.toISOString());
+    };
+
+    tick();
+    window.setInterval(tick, 15000);
+  }
+
+  /* ============================================================== 3. FORM */
+
+  var form = section.querySelector('[data-contact-form]');
+  if (!form) return;
+
+  var fieldsBox = form.querySelector('[data-form-fields]');
+  var success = form.querySelector('[data-form-success]');
+  var sentName = form.querySelector('[data-sent-name]');
+  var sentNote = form.querySelector('[data-sent-note]');
+  var status = form.querySelector('[data-form-status]');
+  var trap = form.querySelector('[data-form-trap]'); // spam trap: people never see or fill it
+  var submit = form.querySelector('[data-form-submit]');
+  var resetButton = form.querySelector('[data-form-reset]');
+
+  // Each field has a check. It returns a message when something is wrong,
+  // or an empty string when the value is fine.
+  var fields = {
+    name: {
+      input: form.elements.name,
+      error: form.querySelector('#contact-name-error'),
+      check: function (value) {
+        if (value === '') return 'Please tell me your name.';
+        return '';
+      }
+    },
+    email: {
+      input: form.elements.email,
+      error: form.querySelector('#contact-email-error'),
+      check: function (value) {
+        if (value === '') return 'Please add your email so I can reply.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'That email does not look quite right.';
+        return '';
+      }
+    },
+    message: {
+      input: form.elements.message,
+      error: form.querySelector('#contact-message-error'),
+      check: function (value) {
+        if (value === '') return 'Please write a few words.';
+        if (value.length < 10) return 'A little more detail, please (at least 10 characters).';
+        return '';
+      }
+    }
+  };
+
+  // Check one field and show or clear its message. Returns true when it is fine.
+  function validate(key) {
+    var field = fields[key];
+    var message = field.check(field.input.value.trim());
+
+    field.error.textContent = message;
+    if (message) field.input.setAttribute('aria-invalid', 'true');
+    else field.input.removeAttribute('aria-invalid');
+
+    return message === '';
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    var input = fields[key].input;
+
+    // check when the person leaves the field...
+    input.addEventListener('blur', function () {
+      validate(key);
+    });
+
+    // ...and once a message is showing, update it as they fix the problem
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid')) validate(key);
+    });
+  });
+
+  /* ---- the thank-you ---- */
+
+  function showSuccess(name, reallySent) {
+    sentName.textContent = name;
+    sentNote.textContent = reallySent
+      ? 'Your message is on its way. I will reply as soon as I can.'
+      : 'Your email app should have opened with your message ready. Just press send there. If nothing opened, write to me at ' + EMAIL + '.';
+
+    fieldsBox.hidden = true;
+    success.hidden = false;
+    success.focus(); // moves screen-reader users to the message
+  }
+
+  function setStatus(message, isError) {
+    status.textContent = message;
+    status.classList.toggle('is-error', !!isError);
+    // errors are announced right away, quiet notes politely
+    status.setAttribute('role', isError ? 'alert' : 'status');
+  }
+
+  function showAgain() {
+    form.reset();
+    setStatus('', false);
+    success.hidden = true;
+    fieldsBox.hidden = false;
+    fields.name.input.focus();
+  }
+
+  resetButton.addEventListener('click', showAgain);
+
+  /* ---- sending ---- */
+
+  function send(data) {
+    setStatus('', false);
+
+    // Option A: no form service set up. Open the visitor's email app instead.
+    if (!CONTACT.formEndpoint) {
+      var subject = 'Message from ' + data.name + ' via your portfolio';
+      var body = data.message + '\n\n' + data.name + '\n' + data.email;
+      window.location.href =
+        'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showSuccess(data.name, false);
+      return;
+    }
+
+    // Option B: send to the form service (for example Formspree).
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+
+    // give up after 15 seconds so the button never stays stuck
+    var controller = window.AbortController ? new AbortController() : null;
+    var giveUp = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, 15000);
+
+    fetch(CONTACT.formEndpoint, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Not sent');
+        showSuccess(data.name, true);
+      })
+      .catch(function () {
+        setStatus('Sorry, that did not send. Please try again, or write to me at ' + EMAIL + '.', true);
+      })
+      .then(function () {
+        // runs after success or failure: put the button back
+        window.clearTimeout(giveUp);
+        submit.disabled = false;
+        submit.textContent = 'Send Message';
+      });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Check every field (no stopping at the first problem) so all messages show.
+    var allGood = true;
+    var firstBad = null;
+    Object.keys(fields).forEach(function (key) {
+      if (!validate(key)) {
+        allGood = false;
+        if (!firstBad) firstBad = fields[key].input;
+      }
+    });
+
+    if (!allGood) {
+      firstBad.focus();
+      return;
+    }
+
+    // Spam trap: a person never sees this field, so a filled one means a bot.
+    // Pretend it worked and send nothing.
+    if (trap && trap.value.trim() !== '') {
+      showSuccess(fields.name.input.value.trim(), true);
+      return;
+    }
+
+    send({
+      name: fields.name.input.value.trim(),
+      email: fields.email.input.value.trim(),
+      message: fields.message.input.value.trim()
+    });
+  });
+})();

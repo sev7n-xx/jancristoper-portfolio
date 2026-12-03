@@ -1,0 +1,101 @@
+/* ==========================================================================
+   FOOTER: Midnight.
+
+   Top row:    school logo (white, large) beside the monogram and the school
+               line; quick links on the right.
+   Divider:    a white hairline at 12%.
+   Bottom row: copyright on the left, "Back to top" on the right.
+
+   The Midnight surface (section.css) already makes text White and labels
+   Steel Blue, so this file only handles layout and the small details.
+   ========================================================================== */
+
+.footer {
+  background: var(--surface); /* Midnight, from the section--midnight surface */
+  color: var(--text);
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-6);
+}
+
+/* ---- Top row --------------------------------------------------------------- */
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-6);
+}
+
+.footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Pull the logo left by its own clear space so the artwork lines up with the
+   page margin (the same trick the navigation uses). The clear space on the
+   other sides stays, so it also gives the gap before the monogram. */
+.footer__brand site-logo {
+  margin-left: calc(var(--logo-h-safe) / -2);
+}
+
+.footer__monogram {
+  display: block;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.28em;
+}
+
+.footer__school {
+  max-width: 30em; /* breaks the line in two, so the quick links fit on the right */
+  margin-top: var(--space-2);
+  text-wrap: balance;
+}
+
+/* ---- Quick links: Steel Blue, tracked small caps, white on hover ---------- */
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.footer__link {
+  color: var(--steel);
+  transition: color var(--dur-base) var(--ease);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--white);
+}
+
+/* ---- Divider ---------------------------------------------------------------- */
+.footer__rule {
+  height: var(--hairline-width);
+  margin: var(--space-8) 0 var(--space-5);
+  border: 0;
+  background: var(--hairline-footer);
+}
+
+/* ---- Bottom row ------------------------------------------------------------- */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.footer__legal {
+  margin: 0;
+  color: var(--steel);
+  font-size: var(--text-small);
+}
+
+.footer__legal-name {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

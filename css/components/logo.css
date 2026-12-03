@@ -1,0 +1,54 @@
+/* ==========================================================================
+   LOGO: <site-logo variant="original|white|navy" size="sm|md|lg|xl">
+
+   Rules enforced here, so no page can break them:
+   - the aspect ratio is fixed to the supplied file (--logo-ratio) and the
+     image is `contain`ed: it can never stretch or crop
+   - minimum height 28px (--logo-min-height), whatever size is requested
+   - clear space equal to half the logo's own height on every side, built in
+     as padding, so nothing placed next to the component can enter it
+   - sizes: sm 28px, md 40px (default), lg 72px, xl 120px
+
+   Which variant goes where:
+     original  full colour, on White or Soft White
+     white     one-colour White, on Navy or Midnight
+     navy      one-colour Navy, subtle placements on light surfaces
+
+   Add the `clearspace` attribute to draw the clear-space boundary (style guide).
+   ========================================================================== */
+
+site-logo {
+  --logo-h: 40px;
+  --logo-h-safe: max(var(--logo-h), var(--logo-min-height));
+
+  display: inline-block;
+  vertical-align: top;
+  line-height: 0;
+  box-sizing: content-box;
+  /* Reserve the space before the image arrives, so the page never jumps. */
+  height: var(--logo-h-safe);
+  width: calc(var(--logo-h-safe) * var(--logo-ratio));
+  padding: calc(var(--logo-h-safe) / 2);
+}
+
+site-logo[size='sm'] { --logo-h: 28px; }
+site-logo[size='md'] { --logo-h: 40px; }
+site-logo[size='lg'] { --logo-h: 72px; }
+site-logo[size='xl'] { --logo-h: 120px; }
+
+.site-logo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+site-logo[clearspace] {
+  outline: 1px dotted var(--slate);
+  outline-offset: 0;
+}
+
+site-logo[clearspace] .site-logo__img {
+  outline: 1px solid var(--mist);
+}

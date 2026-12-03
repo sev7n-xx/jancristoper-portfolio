@@ -1,0 +1,87 @@
+/* ==========================================================================
+   SECTION and SURFACES
+   A surface is a set of semantic variables. Every component reads these
+   variables, so a component never needs to know what colour it sits on.
+
+     <section class="section section--softwhite"> ... </section>
+     <section class="section section--navy"> ... </section>
+
+   `.on-*` applies the same surface to any block that is not a full section.
+   ========================================================================== */
+
+/* White is the default surface for the whole document. */
+:root,
+.on-white,
+.section--white {
+  --surface: var(--white);
+  --text: var(--ink);
+  --text-muted: var(--slate);
+  --label: var(--slate);
+  --numeral: var(--slate);
+  --hairline: var(--mist);
+  --accent: var(--navy);
+  --accent-contrast: var(--white);
+  --link-rest: var(--slate);
+  --link-sweep: var(--navy);
+  --focus: var(--navy);
+  --frame: var(--navy);
+}
+
+.on-softwhite,
+.section--softwhite {
+  --surface: var(--softwhite);
+}
+
+/* Navy and Midnight: reversed text, Steel Blue allowed for small labels. */
+.on-navy,
+.section--navy,
+.on-midnight,
+.section--midnight {
+  --surface: var(--navy);
+  --text: var(--white);
+  --text-muted: var(--mist);
+  --label: var(--steel);
+  --numeral: var(--steel);
+  --hairline: var(--mist-on-dark);
+  --accent: var(--white);
+  --accent-contrast: var(--navy);
+  --link-rest: var(--steel);
+  --link-sweep: var(--white);
+  --focus: var(--steel);
+  --frame: var(--steel);
+}
+
+.on-midnight,
+.section--midnight {
+  --surface: var(--midnight);
+  --accent-contrast: var(--midnight);
+}
+
+.on-white,
+.on-softwhite,
+.on-navy,
+.on-midnight {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Section: padding above and below is one token, --section-space
+   (80px mobile, 120px at 768px, rising to 160px). */
+.section {
+  background: var(--surface);
+  color: var(--text);
+  padding-block: var(--section-space);
+}
+
+.section--tight {
+  padding-block: var(--space-10);
+}
+
+/* The header of a section: roman numeral + hairline + label, then the heading. */
+.section__header {
+  margin-bottom: var(--space-8);
+}
+
+.section__header > * + * {
+  margin-top: var(--space-3);
+}

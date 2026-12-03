@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" data-nav="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jancristoper F. Paulasa · Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Jancristoper F. Paulasa, an aspiring software developer who designs and builds websites, interfaces and systems.">
+  <meta name="theme-color" content="#0B1F3A">
+
+  <!-- SEO and sharing.
+       https://TODO-your-domain.example is a stand-in for your real address. Run
+       `python3 tools/set-domain.py https://yourdomain.com` once to replace it
+       everywhere (index.html, project.html, robots.txt, sitemap.xml). -->
+  <link rel="canonical" href="https://TODO-your-domain.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jancristoper F. Paulasa">
+  <meta property="og:title" content="Jancristoper F. Paulasa · Aspiring Software Developer">
+  <meta property="og:description" content="Portfolio of Jancristoper F. Paulasa, an aspiring software developer who designs and builds websites, interfaces and systems.">
+  <meta property="og:url" content="https://TODO-your-domain.example/">
+  <meta property="og:image" content="https://TODO-your-domain.example/public/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jancristoper F. Paulasa, Aspiring Software Developer, on a navy background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jancristoper F. Paulasa · Aspiring Software Developer">
+  <meta name="twitter:description" content="Portfolio of Jancristoper F. Paulasa, an aspiring software developer who designs and builds websites, interfaces and systems.">
+  <meta name="twitter:image" content="https://TODO-your-domain.example/public/brand/og-image.jpg">
+  <meta name="twitter:image:alt" content="Jancristoper F. Paulasa, Aspiring Software Developer, on a navy background">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jancristoper F. Paulasa",
+    "url": "https://TODO-your-domain.example/",
+    "image": "https://TODO-your-domain.example/public/brand/photo/portrait-1x1-1200.jpg",
+    "jobTitle": "Aspiring Software Developer",
+    "description": "Second-year BS Information Technology student and full stack developer who designs and builds websites, interfaces and systems.",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Batangas State University" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Santo Tomas City",
+      "addressRegion": "Batangas",
+      "addressCountry": "PH"
+    },
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "Java", "Python", "Supabase", "Web development", "Interface design"],
+    "sameAs": [
+      "https://www.linkedin.com/in/jancristoper-paulasa-80127340a",
+      "https://www.instagram.com/emn.jan_",
+      "https://github.com/sev7n-xx"
+    ]
+  }
+  </script>
+
+  <!-- Marks the page as script-enabled, so the entry animation's hidden start
+       state only applies when the script that plays it can run. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="public/brand/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="public/brand/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="public/brand/favicon/apple-touch-icon-180.png">
+  <link rel="manifest" href="public/brand/favicon/site.webmanifest">
+
+  <link rel="preload" href="public/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="public/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="public/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="public/brand/photo/portrait-4x5-800.webp 800w, public/brand/photo/portrait-4x5-1200.webp 1200w"
+        imagesizes="(min-width: 1024px) 368px, 240px">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/section.css">
+  <link rel="stylesheet" href="css/components/heading.css">
+  <link rel="stylesheet" href="css/components/label.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/text-link.css">
+  <link rel="stylesheet" href="css/components/divider.css">
+  <link rel="stylesheet" href="css/components/logo.css">
+  <link rel="stylesheet" href="css/components/portrait.css">
+  <link rel="stylesheet" href="css/components/nav.css">
+  <link rel="stylesheet" href="css/components/menu.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/work.css">
+  <link rel="stylesheet" href="css/components/about.css">
+  <link rel="stylesheet" href="css/components/services.css">
+  <link rel="stylesheet" href="css/components/experience.css">
+  <link rel="stylesheet" href="css/components/testimonials.css">
+  <link rel="stylesheet" href="css/components/contact.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/scene.css">
+
+  <script src="js/content.js"></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/projects.js"></script>
+  <script src="js/work.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/services-data.js"></script>
+  <script src="js/services.js" defer></script>
+  <script src="js/experience-data.js"></script>
+  <script src="js/experience.js" defer></script>
+  <script src="js/testimonials-data.js"></script>
+  <script src="js/testimonials.js" defer></script>
+  <script src="js/contact-data.js"></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/footer-logo-mesh.js" defer></script>
+  <script src="js/footer-scene.js" defer></script>
+  <script src="js/tilt.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================================================== NAVIGATION -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Jancristoper F. Paulasa, back to top">
+        <site-logo variant="original" size="sm" decorative></site-logo>
+        <span class="nav__divider" aria-hidden="true"></span>
+        <span class="nav__monogram">JFP</span>
+      </a>
+
+      <div class="nav__right">
+        <nav class="nav__links" aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="text-link text-link--quiet label" href="#work" data-spy>Work</a></li>
+            <li><a class="text-link text-link--quiet label" href="#about" data-spy>About</a></li>
+            <li><a class="text-link text-link--quiet label" href="#services" data-spy>Services</a></li>
+            <li><a class="text-link text-link--quiet label" href="#experience" data-spy>Experience</a></li>
+            <li><a class="text-link text-link--quiet label" href="#contact" data-spy>Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--outline btn--sm nav__cta" href="#contact">Let&rsquo;s talk</a>
+        <button class="text-link text-link--quiet label nav__menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-progress" aria-hidden="true"><div class="nav-progress__bar"></div></div>
+
+  <!-- Full-screen menu (below 1100px). Sits outside the header on purpose. -->
+  <div class="menu on-navy" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="container menu__bar">
+      <a class="menu__logo" href="#top" aria-label="Back to top"><site-logo variant="white" size="sm" decorative></site-logo></a>
+      <button class="text-link text-link--quiet label menu__close" type="button" data-menu-close>Close</button>
+    </div>
+    <div class="container menu__nav">
+      <nav aria-label="Primary mobile">
+        <ul>
+          <li class="menu__item" style="--i: 0"><a class="menu__link" href="#work" data-spy>Work</a></li>
+          <li class="menu__item" style="--i: 1"><a class="menu__link" href="#about" data-spy>About</a></li>
+          <li class="menu__item" style="--i: 2"><a class="menu__link" href="#services" data-spy>Services</a></li>
+          <li class="menu__item" style="--i: 3"><a class="menu__link" href="#experience" data-spy>Experience</a></li>
+          <li class="menu__item" style="--i: 4"><a class="menu__link" href="#contact" data-spy>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container menu__foot">
+      <a class="btn btn--outline" href="#contact">Let&rsquo;s talk</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero section--white" id="top" aria-labelledby="hero-title">
+      <p class="hero__side-label label" aria-hidden="true" data-reveal style="--d: 1700ms">Portfolio &middot; 2026</p>
+
+      <div class="container hero__main">
+        <div class="grid hero__grid">
+
+          <div class="hero__copy">
+            <p class="label hero__eyebrow" data-reveal style="--d: 0ms">Aspiring Software Developer<span class="hero__eyebrow-sep"> &middot; </span><span class="hero__eyebrow-place">Philippines</span></p>
+
+            <h1 class="display hero__title" id="hero-title">
+              <span class="hero__line"><span class="hero__line-inner" style="--d: 150ms">Software</span></span>
+              <span class="hero__line"><span class="hero__line-inner" style="--d: 270ms">made with</span></span>
+              <span class="hero__line"><span class="hero__line-inner" style="--d: 390ms"><em>quiet</em> care.</span></span>
+            </h1>
+
+            <p class="hero__lede" data-reveal style="--d: 800ms">I build websites, interfaces and systems, with clean structure and careful detail.</p>
+
+            <p class="hero__credential" data-reveal style="--d: 920ms">
+              <site-logo variant="navy" size="sm"></site-logo>
+              <span class="label">BS Information Technology at Batangas State University</span>
+            </p>
+
+            <div class="hero__actions" data-reveal style="--d: 1040ms">
+              <a class="btn btn--solid" href="#work">View Selected Work</a>
+              <a class="text-link" href="#contact">Get in touch</a>
+            </div>
+          </div>
+
+          <div class="hero__portrait" data-reveal style="--d: 1250ms">
+            <site-portrait ratio="4x5" loading="eager" sizes="(min-width: 1024px) 368px, 240px"></site-portrait>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="container hero__foot">
+        <hr class="divider">
+        <div class="hero__foot-row" data-reveal style="--d: 1700ms">
+          <a class="scroll-cue label" href="#work">
+            <span>Scroll</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+          <p class="hero__clock label">
+            <span data-clock-place></span>
+            <span aria-hidden="true">&middot;</span>
+            <time data-clock></time>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== SELECTED WORK -->
+    <section class="section section--white work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="work__header">
+          <div>
+            <p class="section-label"><span class="section-label__numeral" aria-hidden="true">I</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Selected Work</span></p>
+            <h2 class="work__title" id="work-title">Recent Projects</h2>
+          </div>
+          <a class="text-link work__all" href="#work" data-work-all>View all projects</a>
+        </div>
+
+        <ul class="work__filters" data-work-filters aria-label="Filter projects by category"></ul>
+        <ul class="work__grid" data-work-grid></ul>
+        <noscript><p class="text-muted">Turn on JavaScript to see the project gallery.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--softwhite about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="grid about__grid">
+
+          <div class="col-5 about__portrait" data-about-reveal>
+            <site-portrait ratio="4x5" frame="off" alt="Portrait of Jancristoper F. Paulasa" sizes="(min-width: 1024px) 440px, 100vw"></site-portrait>
+          </div>
+
+          <div class="col-start-7 col-6 about__text">
+            <p class="section-label" data-about-reveal style="--d: 100ms"><span class="section-label__numeral" aria-hidden="true">II</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">About</span></p>
+
+            <h2 class="about__title" id="about-title" data-about-reveal style="--d: 200ms">Good software should feel <em>quiet</em>, clear and considered.</h2>
+
+            <div class="about__body" data-about-reveal style="--d: 300ms">
+              <p>I&rsquo;m a second-year Information Technology student at Batangas State University, and a full stack developer who learns by building. Most of my time goes into websites, interfaces and web systems, from the first sketch to the last detail.</p>
+              <p>I work in teams, so I care about clean structure that others can read and extend. I would rather make one thing simple and dependable than ten things loud, and I&rsquo;m always looking for the next problem worth solving carefully.</p>
+            </div>
+
+            <p class="about__signature" data-about-reveal style="--d: 400ms">Jancristoper F. Paulasa</p>
+          </div>
+
+        </div>
+
+        <!-- data-count is the final value, data-pad the minimum digits.
+             "Projects built" and "Tools in my stack" are counted by js/about.js from
+             js/projects.js and js/services-data.js, so they stay correct by themselves. -->
+        <ul class="about__stats" style="--stat-count: 3" aria-label="At a glance">
+          <li class="about__stat" data-about-reveal style="--d: 500ms">
+            <span class="about__stat-number" data-count="2" data-pad="2">02</span>
+            <span class="about__stat-label label">Years of study</span>
+          </li>
+          <li class="about__stat" data-about-reveal style="--d: 600ms">
+            <span class="about__stat-number" data-count="4" data-pad="2" data-projects-count>04</span>
+            <span class="about__stat-label label">Projects built</span>
+          </li>
+          <li class="about__stat" data-about-reveal style="--d: 700ms">
+            <span class="about__stat-number" data-count="7" data-pad="2" data-tools-count>07</span>
+            <span class="about__stat-label label">Tools in my stack</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== SERVICES AND TOOLKIT -->
+    <section class="section section--softwhite services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <hr class="divider services__seam">
+
+        <p class="section-label"><span class="section-label__numeral" aria-hidden="true">III</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Services</span></p>
+        <h2 class="services__title" id="services-title">Design and code, <em>handled with care</em>, from first sketch to working system.</h2>
+
+        <ul class="services__list" data-services-list></ul>
+
+        <div class="toolkit" aria-labelledby="toolkit-title">
+          <p class="label toolkit__heading" id="toolkit-title">Toolkit</p>
+          <div class="toolkit__grid" data-toolkit></div>
+        </div>
+        <noscript><p class="text-muted">Turn on JavaScript to see services and toolkit.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===================================================== EXPERIENCE -->
+    <section class="section section--white experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <p class="section-label"><span class="section-label__numeral" aria-hidden="true">IV</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Experience</span></p>
+        <h2 class="experience__title" id="experience-title">Learning by <em>building</em>, one project at a time.</h2>
+
+        <div class="experience__table" data-experience></div>
+        <div class="edu" data-education></div>
+
+        <p class="experience__resume">
+          <a class="text-link" href="public/resume/jancristoper-paulasa-resume.pdf" download data-resume>Download R&eacute;sum&eacute; (PDF)</a>
+        </p>
+        <noscript><p class="text-muted">Turn on JavaScript to see experience details.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===================================================== TESTIMONIALS
+         HIDDEN until real quotes are added to js/testimonials-data.js. The
+         "hidden" mark below is removed automatically by js/testimonials.js as
+         soon as that list has an entry, so there is nothing to edit here.
+         data-interval is the time between quotes, in milliseconds. -->
+    <section class="section section--navy testimonials" id="testimonials" hidden aria-roledescription="carousel" aria-labelledby="testimonials-label" data-testimonials data-interval="8000">
+      <div class="container">
+        <p class="label testimonials__label" id="testimonials-label">Kind words</p>
+        <h2 class="visually-hidden">What people say about working with me</h2>
+
+        <div class="testimonials__stage" data-testimonials-stage></div>
+
+        <div class="testimonials__numbers" role="group" aria-label="Choose a testimonial" data-testimonials-nav></div>
+        <noscript><p class="text-muted">Turn on JavaScript to read the testimonials.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===================================================== CONTACT
+         Your email address appears three times on the big link below: in the
+         href, in data-copy-email and as the visible text. Change all three.
+         Availability, reply time and social links: js/contact-data.js. -->
+    <section class="section section--white contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="section-label"><span class="section-label__numeral" aria-hidden="true">V</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Contact</span></p>
+
+        <h2 class="contact__title" id="contact-title">Let&rsquo;s build something <em>timeless</em>.</h2>
+
+        <div class="contact__email-block">
+          <a class="text-link contact__email" href="mailto:jancristoperf@gmail.com" data-copy-email="jancristoperf@gmail.com" aria-describedby="contact-copy-hint">jancristoperf@gmail.com</a>
+          <p class="label contact__copied" role="status" data-copied></p>
+          <p class="visually-hidden" id="contact-copy-hint">Selecting this copies the address to your clipboard. If that is not possible, your email app opens instead.</p>
+        </div>
+
+        <div class="grid contact__columns">
+
+          <!-- Left: the form -->
+          <form class="col-6 contact-form" novalidate data-contact-form aria-label="Send me a message">
+            <div data-form-fields>
+              <!-- Spam trap: hidden from people and from screen readers. Bots fill it in, and then the message is ignored.
+                   (_gotcha is the name Formspree looks for.) -->
+              <div class="field--trap" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" data-form-trap>
+              </div>
+              <input type="hidden" name="_subject" value="New message from your portfolio">
+
+              <div class="field">
+                <label class="label field__label" for="contact-name">Name</label>
+                <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+                <p class="field__error" id="contact-name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="label field__label" for="contact-email">Email</label>
+                <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+                <p class="field__error" id="contact-email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="label field__label" for="contact-message">Message</label>
+                <textarea class="field__input" id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error"></textarea>
+                <p class="field__error" id="contact-message-error" aria-live="polite"></p>
+              </div>
+
+              <div class="contact-form__actions">
+                <button class="btn btn--solid" type="submit" data-form-submit>Send Message</button>
+                <p class="contact-form__status" data-form-status role="status"></p>
+              </div>
+            </div>
+
+            <!-- Shown instead of the fields once the message is sent -->
+            <div class="contact-form__success" data-form-success tabindex="-1" role="status" hidden>
+              <p class="contact-form__thanks">Thank you, <span data-sent-name></span>.</p>
+              <p class="contact-form__note" data-sent-note></p>
+              <button class="text-link" type="button" data-form-reset>Send another message</button>
+            </div>
+          </form>
+
+          <!-- Right: Currently + social links -->
+          <aside class="col-start-8 col-5 currently" aria-labelledby="currently-title">
+            <h3 class="label currently__title" id="currently-title">Currently</h3>
+
+            <ul class="currently__list">
+              <li class="currently__item">
+                <p class="currently__value"><span class="currently__dot" aria-hidden="true"></span><span data-availability></span></p>
+              </li>
+              <li class="currently__item">
+                <p class="currently__value"><time data-contact-clock></time><span class="currently__place"><span aria-hidden="true">&middot; </span><span data-contact-place></span></span></p>
+              </li>
+              <li class="currently__item">
+                <p class="currently__value" data-reply-time></p>
+              </li>
+            </ul>
+
+            <ul class="contact__socials" aria-label="Social links" data-socials></ul>
+          </aside>
+
+        </div>
+        <noscript><p class="text-muted">Turn on JavaScript to use the form. You can always write to me at the email above.</p></noscript>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= FOOTER -->
+  <footer class="footer section--midnight">
+    <canvas class="footer-scene" aria-hidden="true"></canvas>
+    <div class="container">
+
+      <div class="footer__top">
+        <div class="footer__brand">
+          <site-logo variant="white" size="lg"></site-logo>
+          <div>
+            <span class="footer__monogram">JFP</span>
+            <p class="label footer__school">Proudly a student of Batangas State University</p>
+          </div>
+        </div>
+
+        <nav aria-label="Footer">
+          <ul class="footer__links">
+            <li><a class="text-link text-link--quiet label footer__link" href="#work">Work</a></li>
+            <li><a class="text-link text-link--quiet label footer__link" href="#about">About</a></li>
+            <li><a class="text-link text-link--quiet label footer__link" href="#services">Services</a></li>
+            <li><a class="text-link text-link--quiet label footer__link" href="#experience">Experience</a></li>
+            <li><a class="text-link text-link--quiet label footer__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <hr class="footer__rule">
+
+      <div class="footer__bottom">
+        <p class="footer__legal">&copy; 2026 <span class="footer__legal-name">Jancristoper F. Paulasa</span>. All rights reserved.</p>
+        <a class="text-link text-link--quiet label footer__link" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

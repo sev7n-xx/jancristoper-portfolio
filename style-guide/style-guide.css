@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Style-guide page only. Built from the design-system tokens; it adds layout
+   for the specimens and nothing else. Not used by the portfolio itself.
+   ========================================================================== */
+
+.sg-header {
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.sg-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.sg-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sg-hero {
+  padding-top: var(--space-12);
+}
+
+.sg-hero .display {
+  margin-top: var(--space-4);
+}
+
+.sg-hero .lead {
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+}
+
+.sg-sub {
+  margin-top: var(--space-12);
+}
+
+.sg-sub > .divider {
+  margin-bottom: var(--space-4);
+}
+
+.sg-sub__title {
+  margin-bottom: var(--space-4);
+}
+
+/* ---- Swatches ------------------------------------------------------------ */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.swatch__chip {
+  height: 160px;
+  border: var(--hairline-width) solid var(--hairline);
+}
+
+.swatch__name {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.swatch__meta {
+  margin-top: var(--space-half);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.swatch__meta .label {
+  display: block;
+  margin-bottom: var(--space-half);
+  color: var(--text);
+}
+
+/* ---- Tables --------------------------------------------------------------- */
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-top: var(--hairline-width) solid var(--hairline);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.spec-table thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.spec-table tbody th {
+  font-weight: 500;
+}
+
+.spec-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.spec-table-wrap {
+  overflow-x: auto;
+}
+
+/* ---- Typography specimens ------------------------------------------------- */
+
+.spec-row {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-top: var(--hairline-width) solid var(--hairline);
+}
+
+@media (min-width: 768px) {
+  .spec-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .spec-row__meta {
+    grid-column: 1 / span 3;
+  }
+
+  .spec-row__sample {
+    grid-column: 4 / span 9;
+  }
+}
+
+.spec-row__meta {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.spec-row__meta .label {
+  display: block;
+  margin-bottom: var(--space-half);
+  color: var(--text);
+}
+
+.spec-row__sample > * {
+  margin: 0;
+}
+
+.glyphs {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.3;
+}
+
+.glyphs--inter {
+  font-family: var(--font-body);
+  font-size: var(--text-h3);
+}
+
+/* ---- Spacing --------------------------------------------------------------- */
+
+.space-row {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+}
+
+.space-row__bar {
+  height: var(--space-1);
+  background: var(--navy);
+}
+
+.grid-demo > * {
+  display: grid;
+  place-items: center;
+  height: var(--space-8);
+  border: var(--hairline-width) solid var(--steel);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+
+.live {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Component demos ------------------------------------------------------- */
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.usage {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--hairline-width) solid var(--hairline);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.surface-strip {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr;
+  border: var(--hairline-width) solid var(--mist);
+}
+
+@media (min-width: 768px) {
+  .surface-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.surface-strip > * {
+  padding: var(--space-5) var(--space-4);
+}
+
+.surface-strip > * > * + * {
+  margin-top: var(--space-3);
+}
+
+/* ---- Brand asset tiles ------------------------------------------------------ */
+
+.tile-fig {
+  margin: 0;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: var(--space-3);
+  border: var(--hairline-width) solid var(--mist);
+}
+
+.tile--tall {
+  min-height: 340px;
+}
+
+.tile-fig figcaption {
+  margin-top: var(--space-2);
+}
+
+.tile-fig figcaption .label {
+  color: var(--text);
+}
+
+.tile-fig figcaption p {
+  margin-top: var(--space-half);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.portrait-cell {
+  --portrait-max: 360px;
+}
+
+.sg-placeholder-demo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: var(--hairline-width) solid var(--mist);
+  background: var(--softwhite);
+}
+
+.sg-placeholder-demo img {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(12px);
+}
+
+.sg-note {
+  margin-top: var(--space-4);
+  max-width: 62ch;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.sg-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}

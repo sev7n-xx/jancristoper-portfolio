@@ -1,0 +1,237 @@
+/* ==========================================================================
+   EXPERIENCE: a refined table, not a graphic timeline.
+   Columns: Years (Slate, tracked) | Role and company (Cormorant 24px)
+   | description (Ink, two lines at most). Rows split by Mist hairlines.
+   Below: Education and Coursework in the same style, smaller.
+   ========================================================================== */
+
+.experience__title {
+  margin-top: var(--space-3);
+  max-width: 16em;
+  font-size: var(--text-h1);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* ---- Shared table reset -------------------------------------------------- */
+.exp-table,
+.edu-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.exp-table th,
+.exp-table td,
+.edu-table td {
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---- Main table ------------------------------------------------------------ */
+.experience__table {
+  margin-top: var(--space-10);
+}
+
+.exp-table__th {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.exp-row td {
+  padding-block: var(--space-5);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.exp-row__years {
+  width: 25%;
+  padding-right: var(--space-3);
+  white-space: nowrap;
+}
+
+.exp-table__th:nth-child(1) { width: 25%; }
+.exp-table__th:nth-child(2) { width: 40%; }
+
+.exp-row__who {
+  width: 40%;
+  padding-right: var(--space-4);
+}
+
+.exp-row__role,
+.exp-row__company {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.25;
+}
+
+.exp-row__role {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.exp-row__company {
+  font-style: italic;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  color: var(--text-muted);
+}
+
+.exp-row__desc {
+  max-width: 46ch;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ---- Education and coursework --------------------------------------------- */
+.edu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10) var(--grid-gap);
+  margin-top: var(--space-15);
+}
+
+@media (min-width: 768px) {
+  .edu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.edu__title {
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.edu-row td {
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.edu-row__years {
+  width: 30%;
+  padding-right: var(--space-3);
+  white-space: nowrap;
+}
+
+.edu-row__name,
+.edu-row__place {
+  display: block;
+}
+
+.edu-row__name {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.edu-row__place {
+  margin-top: var(--space-half);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---- Résumé link ------------------------------------------------------------ */
+.experience__resume {
+  margin-top: var(--space-10);
+}
+
+/* ---- Small screens: each row becomes a short stacked block ------------------ */
+@media (max-width: 767px) {
+  .exp-table__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .exp-table,
+  .exp-table tbody,
+  .exp-row,
+  .exp-row td {
+    display: block;
+    width: 100%;
+  }
+
+  .exp-table tbody {
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .exp-row {
+    padding-block: var(--space-4);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .exp-row td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .exp-row__years {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .exp-row__who {
+    width: 100%;
+    margin-top: var(--space-1);
+    padding-right: 0;
+  }
+
+  .exp-row__desc {
+    margin-top: var(--space-2);
+  }
+}
+
+/* very narrow screens: the years sit above the title in Education and Coursework */
+@media (max-width: 599px) {
+  .edu-table tbody,
+  .edu-row,
+  .edu-row td {
+    display: block;
+    width: 100%;
+  }
+
+  .edu-row {
+    padding-block: var(--space-3);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .edu-row td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .edu-row__years {
+    padding-right: 0;
+    margin-bottom: var(--space-1);
+  }
+}
+
+/* ---- Rows fade up (only with scripting on) --------------------------------- */
+.js [data-experience-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-slower) var(--ease),
+    transform var(--dur-slower) var(--ease);
+}
+
+.js [data-experience-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-experience-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

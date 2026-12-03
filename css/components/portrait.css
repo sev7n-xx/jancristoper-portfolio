@@ -1,0 +1,123 @@
+/* ==========================================================================
+   PORTRAIT: <site-portrait ratio="4x5|1x1" frame="on|off">
+
+   - 4:5 (hero, About) or 1:1 (footer, Open Graph), from the supplied photo
+   - a 1px offset frame sits 16px behind and below the image (Navy on light
+     surfaces, Steel Blue on Navy: set by the surface, see section.css)
+   - softly desaturated (15%), easing to full colour on hover over 600ms.
+     A plain filter: never a colour overlay
+   - a tiny blurred placeholder shows while the image loads
+   - if the image fails, a Navy block with the initials in white Cormorant
+   ========================================================================== */
+
+site-portrait {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: var(--portrait-max, 100%);
+  /* make room for the frame, which sticks out to the right and below */
+  padding: 0 var(--frame-offset) var(--frame-offset) 0;
+  --portrait-ratio: 4 / 5;
+}
+
+site-portrait[ratio='1x1'] {
+  --portrait-ratio: 1 / 1;
+  --portrait-pad: 100%;
+}
+
+/* Until js/components.js builds the portrait the element is empty. Reserve its
+   exact height (the ratio of its content width) so the page does not jump when it appears. */
+site-portrait:not(:defined)::before {
+  content: '';
+  display: block;
+  padding-top: var(--portrait-pad, 125%);
+}
+
+site-portrait[frame='off'] {
+  padding: 0;
+}
+
+.site-portrait__inner {
+  position: relative;
+}
+
+.site-portrait__frame {
+  position: absolute;
+  inset: 0;
+  border: var(--hairline-width) solid var(--frame);
+  transform: translate(var(--frame-offset), var(--frame-offset));
+  pointer-events: none;
+}
+
+site-portrait[frame='off'] .site-portrait__frame {
+  display: none;
+}
+
+.site-portrait__media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--portrait-ratio);
+  overflow: hidden;
+  background: var(--softwhite);
+  container-type: inline-size;
+}
+
+/* a hairline on top of the image keeps a white-backdrop photo defined on a white page */
+.site-portrait__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--hairline-width) solid var(--hairline);
+  pointer-events: none;
+}
+
+.site-portrait__placeholder {
+  position: absolute;
+  inset: -6%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(12px);
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+.site-portrait__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0;
+  filter: saturate(0.85);
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    filter var(--dur-slow) var(--ease);
+}
+
+.site-portrait__media.is-loaded .site-portrait__img {
+  opacity: 1;
+}
+
+.site-portrait__media.is-loaded .site-portrait__placeholder {
+  opacity: 0;
+}
+
+site-portrait:hover .site-portrait__img {
+  filter: saturate(1);
+}
+
+/* Fallback: initials on Navy */
+.site-portrait__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-size: 26cqi;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   SERVICES and TOOLKIT
+   Rows on Soft White split by 1px Mist lines. Each row is a 12-column grid:
+   number | service name (Cormorant) | description (Slate).
+   Hover (400ms): the row turns White, the name shifts 12px right and a small
+   arrow appears. Toolkit: two plain text columns, tracked uppercase, dots.
+   ========================================================================== */
+
+/* This section follows About, which is also Soft White: a hairline marks the seam,
+   and About's own bottom padding provides the space above it. */
+.services {
+  padding-top: 0;
+}
+
+.services__seam {
+  margin-bottom: var(--section-space);
+}
+
+.services__title {
+  margin-top: var(--space-3);
+  max-width: 18em;
+  font-size: var(--text-h1);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* ---- List ---------------------------------------------------------------- */
+.services__list {
+  margin-top: var(--space-10);
+  border-top: var(--hairline-width) solid var(--hairline);
+}
+
+.service {
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.service__link {
+  /* the White hover panel reaches into the page gutter, text stays aligned */
+  --bleed: var(--space-3);
+  align-items: baseline;
+  margin-inline: calc(var(--bleed) * -1);
+  padding: var(--space-5) var(--bleed);
+  row-gap: var(--space-2);
+  color: var(--text);
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color var(--dur-base) var(--ease);
+}
+
+.service__link:hover,
+.service__link:focus-visible {
+  background-color: var(--white);
+}
+
+.service__link:focus-visible {
+  outline-offset: -4px;
+}
+
+.service__number {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--numeral);
+  font-variant-numeric: lining-nums;
+}
+
+.service__name-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.service__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 300;
+  line-height: 1.1;
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.service__arrow {
+  flex: none;
+  width: var(--space-5);
+  height: auto;
+  color: var(--navy);
+  opacity: 0;
+  transform: translateX(calc(var(--space-2) * -1));
+  transition:
+    opacity var(--dur-base) var(--ease),
+    transform var(--dur-base) var(--ease);
+}
+
+.service__desc {
+  max-width: 44ch;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.service__link:hover .service__name,
+.service__link:focus-visible .service__name {
+  transform: translateX(12px);
+}
+
+.service__link:hover .service__arrow,
+.service__link:focus-visible .service__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* touch screens have no hover: the arrow stays as the cue */
+@media (hover: none) {
+  .service__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .service__link {
+    --bleed: var(--space-4);
+    padding-block: var(--space-6);
+    align-items: center;
+  }
+
+  .service__number {
+    grid-column: 1 / span 1;
+  }
+
+  .service__name-wrap {
+    grid-column: 2 / span 6;
+  }
+
+  .service__desc {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* ---- Toolkit ------------------------------------------------------------- */
+.toolkit {
+  margin-top: var(--space-15);
+}
+
+.toolkit__heading {
+  margin-bottom: var(--space-6);
+}
+
+.toolkit__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8) var(--grid-gap);
+}
+
+@media (min-width: 768px) {
+  .toolkit__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.toolkit__title {
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline-width) solid var(--hairline);
+}
+
+.toolkit__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 0;
+}
+
+.toolkit__item {
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* thin dot between items, always trailing so a wrapped line never starts with one */
+.toolkit__item::after {
+  content: '\00B7';
+  display: inline-block;
+  margin-inline: var(--space-2);
+  color: var(--steel);
+}
+
+.toolkit__item:last-child::after {
+  display: none;
+}
+
+/* ---- Soft entrance --------------------------------------------------------- */
+.js [data-services-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-slower) var(--ease),
+    transform var(--dur-slower) var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.js [data-services-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-services-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

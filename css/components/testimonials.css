@@ -1,0 +1,126 @@
+/* ==========================================================================
+   TESTIMONIALS: the one dramatic Navy section.
+
+   Full-width Navy, 160px above and below. A small Steel Blue label, one large
+   white italic quote, the name and role beneath it, and a row of tiny numbers.
+   No avatars, no stars, no cards.
+
+   All the slides sit in the same grid cell, on top of each other. That makes
+   the stage as tall as the tallest quote, so nothing jumps when they change.
+   ========================================================================== */
+
+.testimonials {
+  padding-block: var(--space-20); /* overrides .section's padding: 160px at every width */
+  text-align: center;
+}
+
+/* ---- Label: "KIND WORDS" in Steel Blue (the Navy surface sets --label) ---- */
+.testimonials__label {
+  margin-bottom: var(--space-8);
+}
+
+/* ---- Stage: holds every slide in one cell ------------------------------- */
+.testimonials__stage {
+  display: grid;
+  max-width: var(--quote-max);
+  margin-inline: auto;
+}
+
+.testimonial {
+  grid-area: 1 / 1;
+  margin: 0;
+
+  /* hidden slides fade out, then leave the page for screen readers and Tab */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-slower) var(--ease),
+    visibility 0s linear var(--dur-slower);
+}
+
+.testimonial.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ---- The quote: white italic Cormorant, 28px to 48px -------------------- */
+.testimonial__quote {
+  margin: 0;
+  quotes: '\201C' '\201D';
+}
+
+.testimonial__quote p {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-quote);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.testimonial__quote p::before {
+  content: open-quote;
+}
+
+.testimonial__quote p::after {
+  content: close-quote;
+}
+
+/* ---- Who said it -------------------------------------------------------- */
+.testimonial__by {
+  margin-top: var(--space-6);
+}
+
+/* white, tracked, small capitals */
+.testimonial__name {
+  display: block;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Steel Blue */
+.testimonial__role {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--steel);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* ---- Numbers: 01 02 03. Active is white, the rest Steel Blue ------------ */
+.testimonials__numbers {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-10);
+}
+
+/* The text is tiny, so the padding gives the button a comfortable tap area. */
+.testimonials__number {
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--steel);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease);
+}
+
+.testimonials__number:hover,
+.testimonials__number[aria-current='true'] {
+  color: var(--white);
+}

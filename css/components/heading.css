@@ -1,0 +1,65 @@
+/* ==========================================================================
+   HEADING: Cormorant Garamond, weights 300 to 500.
+   Use the class for the look and the element for the outline; they are
+   independent:  <h2 class="display">  or  <p class="h3">
+
+     .display   hero  56px -> 120px, line-height 1.05
+     h1 / .h1   40px -> 72px
+     h2 / .h2   32px -> 52px
+     h3 / .h3   24px -> 32px
+   ========================================================================== */
+
+.display,
+.h1,
+.h2,
+.h3,
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--text-display);
+  font-weight: 300;
+  line-height: var(--leading-display);
+  letter-spacing: -0.015em;
+}
+
+h1,
+.h1 {
+  font-size: var(--text-h1);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2,
+.h2 {
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.005em;
+}
+
+h3,
+.h3 {
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Emphasis inside a heading is italic Cormorant, never bold. */
+.display em,
+h1 em,
+h2 em,
+h3 em,
+.h1 em,
+.h2 em,
+.h3 em {
+  font-style: italic;
+  font-weight: inherit;
+}

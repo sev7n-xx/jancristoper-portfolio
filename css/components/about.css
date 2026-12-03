@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ABOUT
+   Editorial two-column layout on Soft White: portrait (5 cols), one empty
+   column, text (6 cols). Below: a row of quiet stats split by vertical
+   hairlines. No boxes, no icons.
+   ========================================================================== */
+
+.about__grid {
+  align-items: center;
+  row-gap: var(--space-8);
+}
+
+/* ---- Portrait: slight grayscale -> full colour on hover, 600ms ---------- */
+.about__portrait {
+  --portrait-max: 440px;
+}
+
+.about__portrait .site-portrait__img {
+  filter: grayscale(0.55);
+}
+
+.about__portrait:hover .site-portrait__img {
+  filter: grayscale(0);
+}
+
+/* ---- Text ---------------------------------------------------------------- */
+.about__title {
+  margin-top: var(--space-3);
+  max-width: 16em;
+}
+
+.about__body {
+  margin-top: var(--space-5);
+  max-width: 60ch;
+}
+
+.about__body p {
+  margin: 0;
+  color: var(--text);
+}
+
+.about__body p + p {
+  margin-top: var(--space-3);
+}
+
+.about__signature {
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* ---- Stats --------------------------------------------------------------- */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(var(--stat-count, 3), minmax(0, 1fr));
+  margin-top: var(--space-12);
+}
+
+.about__stat {
+  padding-inline: var(--space-2);
+  text-align: center;
+}
+
+.about__stat + .about__stat {
+  border-left: var(--hairline-width) solid var(--hairline);
+}
+
+.about__stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-h1);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.about__stat-label {
+  display: block;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .about__stats {
+    margin-top: var(--space-15);
+  }
+
+  .about__stat {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* ---- Soft entrance: only when scripting is on --------------------------- */
+.js .about [data-about-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-slower) var(--ease),
+    transform var(--dur-slower) var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.js .about.is-in [data-about-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about [data-about-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

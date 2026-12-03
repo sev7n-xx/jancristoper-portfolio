@@ -1,0 +1,10 @@
+{
+  "name": "Jancristoper F. Paulasa",
+  "short_name": "Paulasa",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#0B1F3A",
+  "background_color": "#FFFFFF",
+  "display": "browser"
+}

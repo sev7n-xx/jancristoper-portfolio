@@ -1,0 +1,116 @@
+/* ==========================================================================
+   3D LAYER (js/scene.js + js/tilt.js)
+   - .hero-scene: the WebGL canvas that sits behind the hero copy
+   - work cards: 3D tilt + light sheen on hover (pointer devices only)
+   - hero portrait: gentle depth when the pointer moves
+   Colours come from tokens.css only.
+   ========================================================================== */
+
+/* ---- Hero WebGL canvas ---------------------------------------------------- */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slower) var(--ease);
+}
+
+.hero-scene.is-ready {
+  opacity: 1;
+}
+
+/* copy and portrait stay above the canvas, fully readable and clickable */
+.hero > .hero__main,
+.hero > .hero__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__side-label {
+  z-index: 1;
+}
+
+/* ---- Work cards: 3D tilt --------------------------------------------------- */
+.work__grid {
+  perspective: 1400px;
+}
+
+.work-card__media {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-s, 1));
+  transition: transform var(--dur-base) var(--ease);
+  will-change: transform;
+}
+
+.work-card__media.is-tilting {
+  transition: transform 90ms linear;
+}
+
+.work-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.28),
+    rgb(255 255 255 / 0) 55%
+  );
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.work-card__media.is-tilting .work-card__sheen {
+  opacity: 1;
+}
+
+/* ---- Hero portrait: depth -------------------------------------------------- */
+.hero__portrait site-portrait {
+  transform: perspective(1100px) rotateX(var(--p-x, 0deg)) rotateY(var(--p-y, 0deg));
+  transition: transform 500ms var(--ease);
+  will-change: transform;
+}
+
+/* ---- No 3D motion when asked, or on touch screens -------------------------- */
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .work-card__media,
+  .hero__portrait site-portrait {
+    transform: none !important;
+  }
+  .work-card__sheen {
+    display: none;
+  }
+}
+
+/* ---- Footer WebGL canvas (js/footer-scene.js) ------------------------------------
+   The same wireframe look as the hero, light on the Midnight footer. It sits behind
+   everything; the footer's own content stays above it, readable and clickable. */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slower) var(--ease);
+}
+
+/* shown only once it has drawn AND the footer has scrolled into view */
+.footer-scene.is-ready.is-visible {
+  opacity: 1;
+}
+
+.footer > .container {
+  position: relative;
+  z-index: 1;
+}

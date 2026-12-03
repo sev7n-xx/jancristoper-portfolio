@@ -1,0 +1,112 @@
+/* ==========================================================================
+   TEXT LINK: ink text with a 1px underline. On hover or focus a second line
+   draws in from the left; on leave it exits to the right.
+
+     <a class="text-link" href="#">Read more</a>
+     <a class="text-link text-link--quiet" href="#">About</a>   (no resting line)
+
+   This is the one underline behaviour used on every interaction on the site.
+   Resting line: Slate on light, Steel on Navy. Sweep: Navy on light, White on Navy.
+   (Steel Blue on White is only 2.6:1, so it is kept for the Navy surfaces.)
+   ========================================================================== */
+
+.text-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--space-half);
+  color: var(--text);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.text-link::before,
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--hairline-width);
+}
+
+.text-link::before {
+  background: var(--link-rest);
+}
+
+.text-link::after {
+  background: var(--link-sweep);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.text-link--quiet::before {
+  display: none;
+}
+
+/* The current page section: the sweep line stays drawn. */
+.text-link[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* A <button> that behaves as a text link (e.g. "Menu", "Close"). */
+button.text-link {
+  margin: 0;
+  padding: 0 0 var(--space-half);
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---- Touch targets ------------------------------------------------------------
+   On phones and tablets the small text links get a 44px-tall tap area. The extra
+   padding is cancelled by an equal negative margin, and the underline is lifted
+   to stay under the text, so nothing moves on the page. */
+@media (max-width: 1099px), (pointer: coarse) {
+  .nav__menu-button.text-link,
+  .menu__close.text-link,
+  .hero__actions .text-link,
+  .work__all.text-link,
+  .work__filter.text-link,
+  .experience__resume .text-link,
+  .contact__socials .text-link,
+  .contact-form .text-link,
+  .case-top__back.text-link,
+  .footer__link.text-link {
+    --tap: 12px;
+    padding-top: var(--tap);
+    padding-bottom: calc(var(--space-half) + var(--tap));
+    margin-block: calc(var(--tap) * -1);
+  }
+
+  .nav__menu-button.text-link::before,
+  .nav__menu-button.text-link::after,
+  .menu__close.text-link::before,
+  .menu__close.text-link::after,
+  .hero__actions .text-link::before,
+  .hero__actions .text-link::after,
+  .work__all.text-link::before,
+  .work__all.text-link::after,
+  .work__filter.text-link::before,
+  .work__filter.text-link::after,
+  .experience__resume .text-link::before,
+  .experience__resume .text-link::after,
+  .contact__socials .text-link::before,
+  .contact__socials .text-link::after,
+  .contact-form .text-link::before,
+  .contact-form .text-link::after,
+  .case-top__back.text-link::before,
+  .case-top__back.text-link::after,
+  .footer__link.text-link::before,
+  .footer__link.text-link::after {
+    bottom: var(--tap);
+  }
+}

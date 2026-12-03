@@ -1,0 +1,89 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Every colour, size, space and timing used by the site lives here.
+   Nothing elsewhere should contain a raw hex value or a magic number.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: the whole palette. Nothing else is allowed. ---------------- */
+  --navy: #0B1F3A;       /* primary */
+  --midnight: #07152B;   /* deep sections, footer */
+  --white: #FFFFFF;      /* main background */
+  --softwhite: #F7F8FA;  /* alternate sections */
+  --mist: #E3E7ED;       /* hairlines, dividers */
+  --ink: #1B2433;        /* body text */
+  --slate: #5B667A;      /* secondary text */
+  --steel: #8FA3BF;      /* tiny accents only */
+
+  /* Mist at low opacity: the hairline on Navy / Midnight surfaces. */
+  --mist-on-dark: rgb(227 231 237 / 0.18);
+
+  /* ---- Typefaces: two, never more ----------------------------------------- */
+  --font-display: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* ---- Fluid type scale (interpolates between 375px and 1440px viewports) - */
+  --text-display: clamp(3.5rem, 2.09rem + 6.01vw, 7.5rem);   /* 56px -> 120px */
+  --text-h1: clamp(2.5rem, 1.796rem + 3vw, 4.5rem);          /* 40px -> 72px  */
+  --text-h2: clamp(2rem, 1.56rem + 1.88vw, 3.25rem);         /* 32px -> 52px  */
+  --text-h3: clamp(1.5rem, 1.324rem + 0.75vw, 2rem);         /* 24px -> 32px  */
+  --text-lead: clamp(1.125rem, 1.037rem + 0.38vw, 1.375rem); /* 18px -> 22px  */
+  --text-body: clamp(1rem, 0.956rem + 0.19vw, 1.125rem);     /* 16px -> 18px  */
+  --text-quote: clamp(1.75rem, 1.31rem + 1.88vw, 3rem);      /* 28px -> 48px, testimonials */
+  --text-email: clamp(1.75rem, 1.134rem + 2.63vw, 3.5rem);   /* 28px -> 56px, contact email */
+  --text-small: 0.875rem;                                    /* 14px */
+  --text-label: 0.75rem;                                     /* 12px, uppercase, tracked */
+
+  --leading-display: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.7;
+  --tracking-label: 0.18em;
+
+  /* ---- Spacing: multiples of one 8px unit --------------------------------- */
+  --unit: 8px;
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-15: 120px;
+  --space-20: 160px;
+
+  /* ---- Layout ------------------------------------------------------------- */
+  --container-max: 1280px;
+  --gutter: 24px;        /* side padding, mobile  */
+  --grid-gap: 24px;
+  --section-space: 80px; /* padding above and below every section, mobile */
+  --nav-height: 80px;    /* fixed navigation bar */
+  --quote-max: 900px;    /* widest a testimonial quote may run */
+
+  /* ---- Shape: square. 2px is the most any corner may ever have. ----------- */
+  --radius: 0;
+  --radius-max: 2px;
+  --hairline-width: 1px;
+  --hairline-footer: rgb(255 255 255 / 0.12); /* white at 12%: the footer divider */
+
+  /* ---- Motion: one easing, a few durations -------------------------------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-base: 400ms;
+  --dur-slow: 600ms;
+  --dur-slower: 900ms;
+
+  /* ---- Brand asset rules -------------------------------------------------- */
+  --logo-ratio: 209 / 300;   /* width / height of the supplied logo file */
+  --logo-min-height: 28px;
+  --frame-offset: 16px;      /* portrait offset frame */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 64px;
+    /* 120px at 768px wide, rising to 160px at 1440px and above */
+    --section-space: clamp(7.5rem, 4.64rem + 5.95vw, 10rem);
+  }
+}

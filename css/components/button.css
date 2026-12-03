@@ -1,0 +1,73 @@
+/* ==========================================================================
+   BUTTON: square corners, 12px uppercase tracked text, slow colour transition.
+
+     <a class="btn btn--solid" href="#">View work</a>
+     <button class="btn btn--outline" type="button">Download CV</button>
+
+   Solid is filled with the surface's accent (Navy on light, White on Navy) and
+   empties on hover. Outline is the reverse. Both take 400ms.
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--space-6);
+  /* the right side is trimmed by the tracking so the label looks centred */
+  padding: 0 calc(var(--space-4) - 0.18em) 0 var(--space-4);
+  border: var(--hairline-width) solid var(--accent);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+}
+
+.btn--solid {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn--solid:hover,
+.btn--solid:focus-visible {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Compact size for the navigation bar. */
+.btn--sm {
+  min-height: var(--space-5);
+  padding: 0 calc(var(--space-3) - 0.18em) 0 var(--space-3);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  background-color: transparent;
+  border-color: var(--hairline);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}

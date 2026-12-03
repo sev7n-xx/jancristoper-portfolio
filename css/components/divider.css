@@ -1,0 +1,16 @@
+/* ==========================================================================
+   DIVIDER: a 1px Mist line (the site uses hairlines instead of boxes and shadows).
+
+     <hr class="divider">
+   ========================================================================== */
+
+.divider {
+  display: block;
+  width: 100%;
+  height: var(--hairline-width);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--hairline);
+  background: var(--hairline);
+}

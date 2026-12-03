@@ -1,0 +1,259 @@
+/* ==========================================================================
+   HERO: the opening screen.
+
+   Layout   full viewport height; copy on the left (7 columns), portrait on
+            the right (4 columns, from 1024px). Below that the portrait moves
+            above the heading at a smaller size.
+   Motion   js/hero.js adds .is-in once the fonts are ready. Until then the
+            hidden start states below apply (only when JS is running: `.js`),
+            so the page is never blank without JavaScript.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--nav-height);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hero__main {
+  align-self: center;
+  width: 100%;
+  padding-block: var(--space-3);
+}
+
+.hero__grid {
+  align-items: center;
+}
+
+/* ---- Side label ------------------------------------------------------------ */
+
+.hero__side-label {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero__side-label {
+    position: absolute;
+    left: var(--space-3);
+    top: calc(50% + var(--nav-height) / 2);
+    display: block;
+    margin: 0;
+    color: var(--steel);
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+  }
+}
+
+/* ---- Copy ------------------------------------------------------------------- */
+
+.hero__eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+/* On narrow screens the place drops to its own line instead of orphaning the dot. */
+@media (max-width: 479px) {
+  .hero__eyebrow-sep {
+    display: none;
+  }
+
+  .hero__eyebrow-place {
+    display: block;
+  }
+}
+
+/* Sized by width AND height, so three lines always fit above the fold. */
+.hero__title {
+  font-size: max(3.5rem, min(var(--text-display), 11svh));
+}
+
+/* Each line sits in a mask so it can rise into view. The padding keeps
+   descenders and italic overhangs from being clipped. */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.14em;
+  margin: -0.06em -0.08em -0.14em;
+}
+
+.hero__line-inner {
+  display: block;
+}
+
+.hero__lede {
+  max-width: 34em;
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.hero__credential {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  /* the logo's built-in clear space is empty margin here, so the artwork
+     can line up with the text column and the row stays slim */
+  margin-left: calc(var(--logo-min-height) / -2);
+}
+
+.hero__credential site-logo {
+  margin-block: calc(var(--logo-min-height) / -2);
+}
+
+.hero__credential .label {
+  /* the logo's padding already provides the gap */
+  margin-left: calc(var(--logo-min-height) / -2);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* ---- Portrait ---------------------------------------------------------------- */
+
+.hero__portrait {
+  display: flex;
+  justify-content: flex-start;
+  order: -1; /* above the heading on small screens */
+  --portrait-max: 192px;
+}
+
+@media (min-width: 768px) {
+  .hero__portrait {
+    --portrait-max: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__grid > .hero__copy {
+    grid-column: 1 / span 7;
+  }
+
+  .hero__grid > .hero__portrait {
+    grid-column: 9 / span 4;
+    justify-content: flex-end;
+    order: 0;
+    /* never taller than the space the hero actually has */
+    --portrait-max: min(100%, calc((100svh - 260px) * 0.8));
+  }
+}
+
+/* ---- Bottom row ---------------------------------------------------------------- */
+
+.hero__foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--label);
+  text-decoration: none;
+}
+
+.scroll-cue__line {
+  position: relative;
+  display: block;
+  width: var(--hairline-width);
+  height: 60px;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.scroll-cue__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: var(--navy);
+  transform: translateY(-100%);
+  animation: scroll-cue 2.8s var(--ease) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  65%,
+  100% {
+    transform: translateY(230%);
+  }
+}
+
+.hero__clock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--space-2);
+  margin: 0;
+  text-align: right;
+}
+
+/* the time is filled in by script; without it, show nothing rather than a stray dot */
+html:not(.js) .hero__clock {
+  display: none;
+}
+
+.hero__clock time {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   ENTRY ANIMATION
+   ========================================================================== */
+
+.js .hero [data-reveal] {
+  opacity: 0;
+  transition: opacity 900ms var(--ease) var(--d, 0ms);
+}
+
+.js .hero .hero__line-inner {
+  transform: translateY(112%);
+  transition: transform 1000ms var(--ease) var(--d, 0ms);
+}
+
+/* The frame starts tucked behind the photo and slides out to its offset. */
+.js .hero .site-portrait__frame {
+  transform: translate(0, 0);
+  transition: transform 900ms var(--ease) 1500ms;
+}
+
+.hero.is-in [data-reveal] {
+  opacity: 1;
+}
+
+.hero.is-in .hero__line-inner {
+  transform: none;
+}
+
+.hero.is-in .site-portrait__frame {
+  transform: translate(var(--frame-offset), var(--frame-offset));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__line::after {
+    animation: none;
+    transform: none;
+    height: 100%;
+    background: var(--mist);
+  }
+}

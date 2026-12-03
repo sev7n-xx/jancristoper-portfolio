@@ -1,0 +1,191 @@
+/* ==========================================================================
+   WORK: gallery-catalogue grid
+   Large (8 columns) and small (4 columns) cards alternate, reversing each
+   row. No borders, no shadows. Hover: the image eases to 1.03 and a thin
+   Navy bar reading "View Project" fades in along the bottom.
+   ========================================================================== */
+
+.work__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.work__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-h1);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.work__all {
+  font-size: var(--text-small);
+  margin-bottom: var(--space-1);
+}
+
+/* ---- Filters -------------------------------------------------------------- */
+.work__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.work__filter {
+  color: var(--text-muted);
+  transition: color var(--dur-base) var(--ease);
+}
+
+.work__filter:hover,
+.work__filter:focus-visible,
+.work__filter[aria-pressed='true'] {
+  color: var(--text);
+}
+
+/* the active filter keeps its underline drawn */
+.work__filter[aria-pressed='true']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---- Grid ----------------------------------------------------------------- */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-12); /* 96px between rows */
+  margin-top: var(--space-8);
+  opacity: 1;
+  transition: opacity 350ms var(--ease);
+}
+
+.work__grid.is-fading {
+  opacity: 0;
+}
+
+.work-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.work-card[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .work-card.is-large {
+    grid-column: span 8;
+  }
+
+  .work-card.is-small {
+    grid-column: span 4;
+  }
+}
+
+.work-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Image ---------------------------------------------------------------- */
+.work-card__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--softwhite);
+}
+
+/* small cards are portrait (3:4) only where they sit beside a large one */
+@media (min-width: 768px) {
+  .is-small .work-card__media {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+.work-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform var(--dur-slower) var(--ease);
+}
+
+.work-card__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-6);
+  background: var(--navy);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.work-card__link:hover .work-card__img,
+.work-card__link:focus-visible .work-card__img {
+  transform: scale(1.03);
+}
+
+.work-card__link:hover .work-card__bar,
+.work-card__link:focus-visible .work-card__bar {
+  opacity: 1;
+}
+
+.work-card__link:focus-visible {
+  outline-offset: 8px;
+}
+
+/* touch screens have no hover, so the bar stays visible as the cue */
+@media (hover: none) {
+  .work-card__bar {
+    opacity: 1;
+  }
+}
+
+/* ---- Text below the image ------------------------------------------------- */
+.work-card__meta {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+.work-card__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.work-card__title {
+  font-size: 1.75rem; /* 28px */
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.work-card__number {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--numeral);
+  font-variant-numeric: lining-nums;
+}
+
+.work-card__desc {
+  display: block;
+  margin-top: var(--space-1);
+  max-width: 52ch;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}

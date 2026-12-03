@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide · Jancristoper F. Paulasa</title>
+  <meta name="description" content="Design tokens, components and brand assets for the portfolio of Jancristoper F. Paulasa.">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/brand/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../public/brand/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/brand/favicon/apple-touch-icon-180.png">
+  <link rel="manifest" href="../public/brand/favicon/site.webmanifest">
+
+  <link rel="preload" href="../public/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/section.css">
+  <link rel="stylesheet" href="../css/components/heading.css">
+  <link rel="stylesheet" href="../css/components/label.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/text-link.css">
+  <link rel="stylesheet" href="../css/components/divider.css">
+  <link rel="stylesheet" href="../css/components/logo.css">
+  <link rel="stylesheet" href="../css/components/portrait.css">
+  <link rel="stylesheet" href="style-guide.css">
+
+  <script src="../js/content.js"></script>
+  <script src="../js/components.js" defer></script>
+  <script src="style-guide.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sg-header">
+    <div class="container sg-header__inner">
+      <p class="label">Style Guide · Phase 1</p>
+      <nav aria-label="Style guide sections">
+        <ul class="sg-index">
+          <li><a class="text-link text-link--quiet label" href="#colour">I Colour</a></li>
+          <li><a class="text-link text-link--quiet label" href="#typography">II Type</a></li>
+          <li><a class="text-link text-link--quiet label" href="#spacing">III Layout</a></li>
+          <li><a class="text-link text-link--quiet label" href="#components">IV Components</a></li>
+          <li><a class="text-link text-link--quiet label" href="#on-navy">V On Navy</a></li>
+          <li><a class="text-link text-link--quiet label" href="#brand">VI Brand</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================ Intro -->
+    <section class="section section--white sg-hero" aria-labelledby="sg-title">
+      <div class="container">
+        <p class="label">Foundation · Design system and brand assets</p>
+        <h1 class="display" id="sg-title">Style <em>Guide</em></h1>
+        <div class="grid">
+          <p class="lead measure col-8">Tokens, components and brand assets for the portfolio of Jancristoper F. Paulasa. Everything below is built from the system itself: no extra colour, no third typeface, no shadow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ I Colour -->
+    <section class="section section--softwhite" id="colour" aria-labelledby="colour-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">I</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Colour</span></p>
+          <h2 id="colour-title">Eight colours, <em>nothing else.</em></h2>
+          <p class="measure text-muted">Each one is a named token in <code>css/tokens.css</code>. Mist is used only for hairlines. Steel Blue is kept for tiny accents.</p>
+        </header>
+
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--navy)"></div>
+            <div class="swatch__name">Navy</div>
+            <div class="swatch__meta"><span class="label">#0B1F3A</span>--navy · Primary, solid buttons, the one dramatic section</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--midnight)"></div>
+            <div class="swatch__name">Midnight</div>
+            <div class="swatch__meta"><span class="label">#07152B</span>--midnight · Deep sections, footer</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--white)"></div>
+            <div class="swatch__name">White</div>
+            <div class="swatch__meta"><span class="label">#FFFFFF</span>--white · Main background</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--softwhite)"></div>
+            <div class="swatch__name">Soft White</div>
+            <div class="swatch__meta"><span class="label">#F7F8FA</span>--softwhite · Alternate sections</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--mist)"></div>
+            <div class="swatch__name">Mist</div>
+            <div class="swatch__meta"><span class="label">#E3E7ED</span>--mist · Hairline borders and dividers</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--ink)"></div>
+            <div class="swatch__name">Ink</div>
+            <div class="swatch__meta"><span class="label">#1B2433</span>--ink · Body text</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--slate)"></div>
+            <div class="swatch__name">Slate</div>
+            <div class="swatch__meta"><span class="label">#5B667A</span>--slate · Secondary text</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__chip" style="background: var(--steel)"></div>
+            <div class="swatch__name">Steel Blue</div>
+            <div class="swatch__meta"><span class="label">#8FA3BF</span>--steel · Hover underlines, small labels on Navy</div>
+          </div>
+        </div>
+
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Contrast</h3>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">WCAG</th><th scope="col">Used for</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Ink on White</th><td>15.6 : 1</td><td>AAA</td><td>Body text</td></tr>
+                <tr><th scope="row">Ink on Soft White</th><td>14.7 : 1</td><td>AAA</td><td>Body text</td></tr>
+                <tr><th scope="row">Slate on White</th><td>5.8 : 1</td><td>AA</td><td>Secondary text</td></tr>
+                <tr><th scope="row">Slate on Soft White</th><td>5.4 : 1</td><td>AA</td><td>Secondary text</td></tr>
+                <tr><th scope="row">White on Navy</th><td>16.5 : 1</td><td>AAA</td><td>Text on Navy</td></tr>
+                <tr><th scope="row">White on Midnight</th><td>18.2 : 1</td><td>AAA</td><td>Text on Midnight</td></tr>
+                <tr><th scope="row">Mist on Navy</th><td>13.3 : 1</td><td>AAA</td><td>Muted text on Navy</td></tr>
+                <tr><th scope="row">Steel Blue on Navy</th><td>6.4 : 1</td><td>AA</td><td>Small labels on Navy</td></tr>
+                <tr><th scope="row">Steel Blue on Midnight</th><td>7.1 : 1</td><td>AAA</td><td>Small labels on Midnight</td></tr>
+                <tr><th scope="row">Steel Blue on White</th><td>2.6 : 1</td><td>Decorative only</td><td>Roman numerals (hidden from screen readers)</td></tr>
+                <tr><th scope="row">Steel Blue on Soft White</th><td>2.4 : 1</td><td>Decorative only</td><td>Roman numerals (hidden from screen readers)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sg-note">Steel Blue is never used for readable text on a light surface. Link underlines sweep in Navy on light surfaces and in White on Navy; Steel Blue is the resting line on Navy only.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ II Type -->
+    <section class="section section--white" id="typography" aria-labelledby="type-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">II</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Typography</span></p>
+          <h2 id="type-title">Two typefaces, <em>used with care.</em></h2>
+          <p class="measure text-muted">Cormorant Garamond for headings, weights 300 to 500. Inter for everything else. Sizes below are measured live at the current window width (<span class="live" data-live="viewport"></span>).</p>
+        </header>
+
+        <div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Display</span>Cormorant Garamond 300<br>56px to 120px · line-height 1.05<br>Now: <span class="live" data-live-size="#spec-display"></span></div>
+            <div class="spec-row__sample"><p class="display" id="spec-display">Quiet by <em>design</em></p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Heading 1</span>Cormorant Garamond 300<br>40px to 72px<br>Now: <span class="live" data-live-size="#spec-h1"></span></div>
+            <div class="spec-row__sample"><p class="h1" id="spec-h1">Selected work</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Heading 2</span>Cormorant Garamond 400<br>32px to 52px<br>Now: <span class="live" data-live-size="#spec-h2"></span></div>
+            <div class="spec-row__sample"><p class="h2" id="spec-h2">Considered, <em>precise</em> interfaces</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Heading 3</span>Cormorant Garamond 500<br>24px to 32px<br>Now: <span class="live" data-live-size="#spec-h3"></span></div>
+            <div class="spec-row__sample"><p class="h3" id="spec-h3">Small details, carefully set</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Lead</span>Inter 400<br>18px to 22px<br>Now: <span class="live" data-live-size="#spec-lead"></span></div>
+            <div class="spec-row__sample"><p class="lead measure" id="spec-lead">A short introduction sits just above the body text and sets the tone for what follows.</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Body</span>Inter 400, Ink<br>16px to 18px · line-height 1.7<br>Now: <span class="live" data-live-size="#spec-body"></span></div>
+            <div class="spec-row__sample"><p class="measure" id="spec-body">Body text is set at sixteen to eighteen pixels with generous leading. Lines keep to a measure of about sixty-two characters so the eye can rest. <span class="text-muted">Secondary text uses Slate and carries supporting detail.</span></p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Label</span>Inter 500<br>12px · uppercase · tracking 0.18em<br>Now: <span class="live" data-live-size="#spec-label"></span></div>
+            <div class="spec-row__sample"><p class="label" id="spec-label">Selected work · 2026</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Cormorant Garamond</span>300 · 400 · 500 · italic</div>
+            <div class="spec-row__sample">
+              <p class="glyphs"><span style="font-weight:300">Aa Bb Cc</span> <span style="font-weight:400">Dd Ee Ff</span> <span style="font-weight:500">Gg Hh Ii</span> <em>Jj Kk Ll</em></p>
+              <p class="glyphs">0123456789 &amp; ABCDEFGHIJKLM</p>
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row__meta"><span class="label">Inter</span>400 · 500 (variable)</div>
+            <div class="spec-row__sample">
+              <p class="glyphs glyphs--inter">Aa Bb Cc Dd Ee Ff Gg 0123456789</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ III Layout -->
+    <section class="section section--softwhite" id="spacing" aria-labelledby="space-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">III</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Spacing and layout</span></p>
+          <h2 id="space-title">One unit: <em>eight pixels.</em></h2>
+          <p class="measure text-muted">Every space is a multiple of 8px. Sections are separated by hairlines or a change of background, never boxes or shadows. Corners are square.</p>
+        </header>
+
+        <div class="grid">
+          <div class="col-5">
+            <div class="space-row"><span class="label">--space-1 · 8</span><span class="space-row__bar" style="width: var(--space-1)"></span></div>
+            <div class="space-row"><span class="label">--space-2 · 16</span><span class="space-row__bar" style="width: var(--space-2)"></span></div>
+            <div class="space-row"><span class="label">--space-3 · 24</span><span class="space-row__bar" style="width: var(--space-3)"></span></div>
+            <div class="space-row"><span class="label">--space-4 · 32</span><span class="space-row__bar" style="width: var(--space-4)"></span></div>
+            <div class="space-row"><span class="label">--space-5 · 40</span><span class="space-row__bar" style="width: var(--space-5)"></span></div>
+            <div class="space-row"><span class="label">--space-6 · 48</span><span class="space-row__bar" style="width: var(--space-6)"></span></div>
+            <div class="space-row"><span class="label">--space-8 · 64</span><span class="space-row__bar" style="width: var(--space-8)"></span></div>
+            <div class="space-row"><span class="label">--space-10 · 80</span><span class="space-row__bar" style="width: var(--space-10)"></span></div>
+            <div class="space-row"><span class="label">--space-12 · 96</span><span class="space-row__bar" style="width: var(--space-12)"></span></div>
+            <div class="space-row"><span class="label">--space-15 · 120</span><span class="space-row__bar" style="width: var(--space-15)"></span></div>
+            <div class="space-row"><span class="label">--space-20 · 160</span><span class="space-row__bar" style="width: var(--space-20)"></span></div>
+          </div>
+          <div class="col-start-7 col-6">
+            <table class="spec-table">
+              <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Now</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Container</th><td>1280px max</td><td><span class="live" data-live="container"></span></td></tr>
+                <tr><th scope="row">Side padding</th><td>24px · 64px from 768px</td><td></td></tr>
+                <tr><th scope="row">Section padding</th><td>80px · 120px to 160px</td><td><span class="live" data-live="section-space"></span></td></tr>
+                <tr><th scope="row">Grid</th><td>12 columns · 24px gap</td><td></td></tr>
+                <tr><th scope="row">Corners</th><td>0 · 2px at most</td><td></td></tr>
+                <tr><th scope="row">Hairline</th><td>1px Mist</td><td></td></tr>
+                <tr><th scope="row">Motion</th><td>400ms · 600ms · 900ms</td><td></td></tr>
+              </tbody>
+            </table>
+            <p class="sg-note">Section padding is applied above and below every section, so the space between the content of two neighbouring sections is double this value. It is one token, <code>--section-space</code>.</p>
+          </div>
+        </div>
+
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">12-column grid</h3>
+          <div class="grid grid-demo" aria-hidden="true">
+            <div class="col-1">1</div><div class="col-1">2</div><div class="col-1">3</div><div class="col-1">4</div>
+            <div class="col-1">5</div><div class="col-1">6</div><div class="col-1">7</div><div class="col-1">8</div>
+            <div class="col-1">9</div><div class="col-1">10</div><div class="col-1">11</div><div class="col-1">12</div>
+          </div>
+          <div class="grid grid-demo" style="margin-top: var(--space-3)" aria-hidden="true">
+            <div class="col-4">col-4</div><div class="col-8">col-8</div>
+            <div class="col-6">col-6</div><div class="col-6">col-6</div>
+            <div class="col-start-2 col-10">col-start-2 col-10</div>
+          </div>
+          <p class="sg-note">Children stack full width on mobile. The <code>col-*</code> and <code>col-start-*</code> classes apply from 768px.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ IV Components -->
+    <section class="section section--white" id="components" aria-labelledby="components-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">IV</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Components</span></p>
+          <h2 id="components-title">Small parts, <em>used everywhere.</em></h2>
+          <p class="measure text-muted">Hover and keyboard-focus each one. Every interaction uses the same easing and the same underline.</p>
+        </header>
+
+        <div class="sg-sub" style="margin-top: 0">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Button</h3>
+          <div class="demo">
+            <a class="btn btn--solid" href="#components">View work</a>
+            <a class="btn btn--outline" href="#components">Download CV</a>
+            <button class="btn btn--solid" type="button" disabled>Unavailable</button>
+          </div>
+          <p class="usage">&lt;a class="btn btn--solid" href="#"&gt;View work&lt;/a&gt;
+&lt;button class="btn btn--outline" type="button"&gt;Download CV&lt;/button&gt;</p>
+        </div>
+
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Text link</h3>
+          <div class="demo">
+            <a class="text-link" href="#components">Read the case study</a>
+            <a class="text-link text-link--quiet" href="#components">Quiet (no resting line)</a>
+          </div>
+          <p class="usage">&lt;a class="text-link" href="#"&gt;Read the case study&lt;/a&gt;
+&lt;a class="text-link text-link--quiet" href="#"&gt;About&lt;/a&gt;</p>
+        </div>
+
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Label, section label and divider</h3>
+          <div class="demo" style="gap: var(--space-5)">
+            <p class="label">Small label</p>
+            <p class="section-label"><span class="section-label__numeral" aria-hidden="true">I</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">About</span></p>
+            <p class="section-label"><span class="section-label__numeral" aria-hidden="true">II</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Work</span></p>
+            <p class="section-label"><span class="section-label__numeral" aria-hidden="true">III</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Contact</span></p>
+          </div>
+          <div style="margin-top: var(--space-4)"><hr class="divider"></div>
+          <p class="usage">&lt;p class="section-label"&gt;&lt;span class="section-label__numeral" aria-hidden="true"&gt;I&lt;/span&gt;&lt;span class="section-label__rule" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="section-label__text"&gt;About&lt;/span&gt;&lt;/p&gt;
+&lt;hr class="divider"&gt;</p>
+        </div>
+
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Container, grid and section</h3>
+          <div class="surface-strip">
+            <div class="on-white">
+              <p class="section-label"><span class="section-label__numeral" aria-hidden="true">I</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">White</span></p>
+              <p class="h3">section--white</p>
+              <a class="text-link" href="#components">Link</a>
+            </div>
+            <div class="on-softwhite">
+              <p class="section-label"><span class="section-label__numeral" aria-hidden="true">II</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Soft White</span></p>
+              <p class="h3">section--softwhite</p>
+              <a class="text-link" href="#components">Link</a>
+            </div>
+            <div class="on-navy">
+              <p class="section-label"><span class="section-label__numeral" aria-hidden="true">III</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Navy</span></p>
+              <p class="h3">section--navy</p>
+              <a class="text-link" href="#components">Link</a>
+            </div>
+          </div>
+          <p class="usage">&lt;section class="section section--softwhite"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="grid"&gt;&lt;div class="col-start-2 col-6"&gt;…&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</p>
+          <p class="sg-note">Section backgrounds: <code>section--white</code>, <code>section--softwhite</code>, <code>section--navy</code> and <code>section--midnight</code> (footer). Buttons, links, labels and hairlines adapt to the surface automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ V On Navy -->
+    <section class="section section--navy" id="on-navy" aria-labelledby="navy-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">V</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">On Navy</span></p>
+          <h2 id="navy-title">The one dramatic <em>section.</em></h2>
+          <p class="measure text-muted">Text turns White, secondary text turns Mist, labels turn Steel Blue and the hairlines soften. Buttons reverse.</p>
+        </header>
+
+        <div class="grid">
+          <div class="col-7">
+            <div class="demo">
+              <a class="btn btn--solid" href="#on-navy">View work</a>
+              <a class="btn btn--outline" href="#on-navy">Download CV</a>
+              <a class="text-link" href="#on-navy">Read the case study</a>
+            </div>
+            <div style="margin-block: var(--space-5)"><hr class="divider"></div>
+            <p class="label">Small label on Navy</p>
+            <p class="h3" style="margin-top: var(--space-2)">Reversed, never louder.</p>
+          </div>
+          <div class="col-start-9 col-4">
+            <site-portrait class="portrait-cell" ratio="4x5"></site-portrait>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ VI Brand -->
+    <section class="section section--softwhite" id="brand" aria-labelledby="brand-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section-label"><span class="section-label__numeral" aria-hidden="true">VI</span><span class="section-label__rule" aria-hidden="true"></span><span class="section-label__text">Brand assets</span></p>
+          <h2 id="brand-title">The school and <em>the portrait.</em></h2>
+          <p class="measure text-muted">The logo is used exactly as supplied, in three approved treatments. It is never redrawn, recoloured, stretched or cropped.</p>
+        </header>
+
+        <!-- ---------- Logo on three backgrounds -->
+        <div class="sg-sub" style="margin-top: 0">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Logo on White, Soft White and Navy</h3>
+          <div class="grid">
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-white"><site-logo variant="original" size="xl"></site-logo></div>
+              <figcaption><span class="label">White</span><p><code>variant="original"</code> · full colour</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-softwhite"><site-logo variant="original" size="xl"></site-logo></div>
+              <figcaption><span class="label">Soft White</span><p><code>variant="original"</code> · full colour</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-softwhite" style="border-color: var(--mist)"><site-logo variant="navy" size="xl"></site-logo></div>
+              <figcaption><span class="label">Soft White · subtle</span><p><code>variant="navy"</code> · single-colour Navy</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-navy" style="border-color: var(--navy)"><site-logo variant="white" size="xl"></site-logo></div>
+              <figcaption><span class="label">Navy</span><p><code>variant="white"</code> · single-colour White</p></figcaption>
+            </figure>
+          </div>
+          <p class="usage">&lt;site-logo variant="original" size="md"&gt;&lt;/site-logo&gt;     variant: original | white | navy     size: sm | md | lg | xl</p>
+        </div>
+
+        <!-- ---------- Sizes and clear space -->
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Sizes and clear space</h3>
+          <div class="grid">
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-white"><site-logo size="sm" clearspace></site-logo></div>
+              <figcaption><span class="label">sm · 28px</span><p>Clear space 14px. The minimum height.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-white"><site-logo size="md" clearspace></site-logo></div>
+              <figcaption><span class="label">md · 40px</span><p>Clear space 20px. Default, used in the navigation.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-white"><site-logo size="lg" clearspace></site-logo></div>
+              <figcaption><span class="label">lg · 72px</span><p>Clear space 36px.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="tile tile--tall on-white"><site-logo size="xl" clearspace></site-logo></div>
+              <figcaption><span class="label">xl · 120px</span><p>Clear space 60px.</p></figcaption>
+            </figure>
+          </div>
+          <p class="sg-note">The dotted line marks the clear space: half the logo's own height on every side, built into the component as padding. The thin line marks the logo itself. Below 40px the lettering inside the shield becomes hard to read, so <code>sm</code> is a floor, not a default.</p>
+        </div>
+
+        <!-- ---------- Portrait -->
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Portrait: 4:5 and 1:1, with and without the frame</h3>
+          <div class="grid">
+            <figure class="tile-fig col-3">
+              <site-portrait class="portrait-cell" ratio="4x5"></site-portrait>
+              <figcaption><span class="label">4:5 · framed</span><p>Hero and About.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <site-portrait class="portrait-cell" ratio="4x5" frame="off"></site-portrait>
+              <figcaption><span class="label">4:5 · no frame</span><p><code>frame="off"</code></p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <site-portrait class="portrait-cell" ratio="1x1"></site-portrait>
+              <figcaption><span class="label">1:1 · framed</span><p>Footer and Open Graph.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <site-portrait class="portrait-cell" ratio="1x1" frame="off"></site-portrait>
+              <figcaption><span class="label">1:1 · no frame</span><p><code>frame="off"</code></p></figcaption>
+            </figure>
+          </div>
+          <p class="usage">&lt;site-portrait ratio="4x5"&gt;&lt;/site-portrait&gt;     ratio: 4x5 | 1x1     frame: on (default) | off</p>
+          <p class="sg-note">Hover any portrait: it eases from a soft 15% desaturation to full colour over 600ms. The offset frame sits 16px behind and below the image.</p>
+        </div>
+
+        <!-- ---------- Portrait states -->
+        <div class="sg-sub">
+          <hr class="divider">
+          <h3 class="sg-sub__title">Portrait states</h3>
+          <div class="grid">
+            <figure class="tile-fig col-3">
+              <site-portrait class="portrait-cell" ratio="4x5" stem="public/brand/photo/not-a-real-file"></site-portrait>
+              <figcaption><span class="label">Fallback</span><p>If the image fails to load: Navy block with initials.</p></figcaption>
+            </figure>
+            <figure class="tile-fig col-3">
+              <div class="portrait-cell" style="padding-right: var(--frame-offset)">
+                <div class="sg-placeholder-demo"><img src="../public/brand/photo/portrait-4x5-placeholder.jpg" alt="" width="24" height="30"></div>
+              </div>
+              <figcaption><span class="label">Loading placeholder</span><p>A 24px blurred version, shown until the full image arrives.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="section section--midnight section--tight">
+    <div class="container sg-footer__inner">
+      <site-logo variant="white" size="md"></site-logo>
+      <p class="label">Phase 1 · Foundation · Awaiting approval</p>
+    </div>
+  </footer>
+</body>
+</html>

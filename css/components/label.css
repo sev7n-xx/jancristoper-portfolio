@@ -1,0 +1,51 @@
+/* ==========================================================================
+   LABEL: Inter, 12px, uppercase, tracked 0.18em.
+
+     <p class="label">Selected work</p>
+
+   SECTION LABEL: the roman numeral beside a label. The numeral is decorative
+   (aria-hidden) and always Steel Blue.
+
+     <p class="section-label">
+       <span class="section-label__numeral" aria-hidden="true">I</span>
+       <span class="section-label__rule" aria-hidden="true"></span>
+       <span class="section-label__text">About</span>
+     </p>
+   ========================================================================== */
+
+.label,
+.section-label__text,
+.section-label__numeral {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.label {
+  margin: 0;
+  color: var(--label);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.section-label__numeral {
+  color: var(--numeral);
+}
+
+.section-label__rule {
+  width: var(--space-4);
+  height: var(--hairline-width);
+  background: var(--hairline);
+}
+
+.section-label__text {
+  color: var(--label);
+}
