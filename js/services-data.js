@@ -3,8 +3,10 @@
 
    SERVICES   3 to 4 rows. Each has a name, one short line, and where the
               row's arrow leads (url, default '#contact').
-   TOOLKIT    Two columns of plain text. No logos, no levels, no percentages.
-              The Tools column lists what is used in your own systems:
+   TOOLKIT    Three columns of plain text: Languages, Tools and Skills.
+              No logos, no levels, no percentages.
+              Languages are what you write code in; Tools are the services and
+              software you work with. Used in your own systems:
                 E-Barangay          HTML, CSS, JavaScript, Java, Supabase
                 Red Spartans Bulletin  HTML, CSS, JavaScript, Supabase
               Add a tool when you start using it for real; remove any you
@@ -31,8 +33,12 @@ window.SERVICES = [
 
 window.TOOLKIT = [
   {
+    title: 'Languages',
+    items: ['HTML', 'CSS', 'JavaScript', 'Java', 'Python']
+  },
+  {
     title: 'Tools',
-    items: ['HTML', 'CSS', 'JavaScript', 'Java', 'Python', 'Supabase', 'Netlify']
+    items: ['Supabase', 'Netlify', 'Git', 'GitHub']
   },
   {
     title: 'Skills',

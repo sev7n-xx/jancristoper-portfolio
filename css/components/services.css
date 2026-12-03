@@ -3,7 +3,7 @@
    Rows on Soft White split by 1px Mist lines. Each row is a 12-column grid:
    number | service name (Cormorant) | description (Slate).
    Hover (400ms): the row turns White, the name shifts 12px right and a small
-   arrow appears. Toolkit: two plain text columns, tracked uppercase, dots.
+   arrow appears. Toolkit: three plain text columns, tracked uppercase, dots.
    ========================================================================== */
 
 /* This section follows About, which is also Soft White: a hairline marks the seam,
@@ -153,9 +153,10 @@
   gap: var(--space-8) var(--grid-gap);
 }
 
+/* three groups side by side on wide screens, wrapping to fewer columns as space shrinks */
 @media (min-width: 768px) {
   .toolkit__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   }
 }
 

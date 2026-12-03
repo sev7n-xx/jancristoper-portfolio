@@ -22,8 +22,11 @@
     node.textContent = s;
   }
   syncCount('[data-projects-count]', (window.PROJECTS || []).length);
-  var toolGroup = (window.TOOLKIT || []).filter(function (g) { return g.title === 'Tools'; })[0];
-  syncCount('[data-tools-count]', toolGroup ? (toolGroup.items || []).length : 0);
+  // "Tools in my stack" counts the Languages and Tools columns together
+  var toolTotal = (window.TOOLKIT || []).reduce(function (sum, g) {
+    return sum + (g.title === 'Languages' || g.title === 'Tools' ? (g.items || []).length : 0);
+  }, 0);
+  syncCount('[data-tools-count]', toolTotal);
 
   var numbers = about.querySelectorAll('[data-count]');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

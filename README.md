@@ -103,7 +103,7 @@ Everything lives in `js/projects.js` (read the comment at the top). Each project
 - `study.built` is the first-person "What I built" line. `study.role` is the short job title in the info row.
 - `study.links` makes the Live site / GitHub buttons. A link with an empty `url` is simply not shown, so you can paste an address in later.
 - `study.results` (2 or 3 real, provable facts) is optional. Leave it out when you have none.
-- The "Projects built" and "Tools in my stack" numbers in About are counted automatically from `js/projects.js` and `js/services-data.js`.
+- The "Projects built" and "Tools in my stack" numbers in About (Languages + Tools together) are counted automatically from `js/projects.js` and `js/services-data.js`.
 - When you add a project, also add its `project.html?slug=...` line to `sitemap.xml`.
 
 ## Contact and Footer
