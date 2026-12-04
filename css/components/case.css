@@ -299,6 +299,8 @@
   font-family: var(--font-display);
   text-wrap: balance;
   max-width: 14ch;
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long single word (e.g. OMNITRACK) must not push the arrow off-screen */
   font-size: var(--text-display);
   font-weight: 300;
   line-height: var(--leading-display);

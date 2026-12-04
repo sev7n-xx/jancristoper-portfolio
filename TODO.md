@@ -17,6 +17,11 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 
 ## Content you did not supply
 10. Real testimonials (section is hidden until `js/testimonials-data.js` has an entry).
-11. New case studies (Linear Algebra regression, OMNITRACK, PiggyBot): each needs summary, your role, tools, 2 to 3 screenshots, results. The count in About updates by itself when you add them.
+11. New case studies (Linear Algebra regression, PiggyBot): each needs summary, your role, tools, 2 to 3 screenshots, results. The count in About updates by itself when you add them.
 12. Confirm "Typically replies within 24 hours" and the Instagram link (`js/contact-data.js`).
 13. Optional: replace `public/brand/og-image.jpg` (a ready-made draft is included) with your own 1200 x 630 image.
+
+## MRL OMNITRACK (added)
+14. Paste the live and GitHub addresses in js/projects.js (search "OMNITRACK"). Empty buttons stay hidden.
+15. Confirm the client name ("Mabuhay Regional Logistics"). If it is not a real client, change it to "Personal project".
+16. The card uses a title image (public/projects/omnitrack-cover.jpg), because screenshots could not be taken without internet. Replace it with a real screenshot, and add 2 to 3 more as `full` or `pair` blocks in the Process list.

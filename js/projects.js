@@ -57,6 +57,57 @@ window.CATEGORIES = ['Web', 'Tools'];
 
 window.PROJECTS = [
   {
+    slug: 'mrl-omnitrack',
+    title: 'MRL OMNITRACK',
+    category: 'Web',
+    year: 2026,
+    description: 'A logistics operations console for shipments, fleet, drivers and billing, with a phone-friendly driver portal.',
+    image: 'public/projects/omnitrack-cover.jpg',
+    alt: 'MRL Omnitrack title card on a navy background',
+    url: 'project.html?slug=mrl-omnitrack',
+    study: {
+      summary: 'One system where dispatchers manage shipments, fleet and drivers, and drivers log trips, expenses and deliveries from their phones.',
+      client: 'Mabuhay Regional Logistics', // TODO: confirm the client name, or write \u201cPersonal project\u201d if it is not a real client
+      role: 'Full stack developer',
+      built: 'I built both sides of the system: the administrator console and the driver portal, and the Supabase database, login and approval flow behind them.',
+      tools: 'HTML, Tailwind CSS, JavaScript, Supabase, Node.js, SQLite, Netlify',
+      links: [
+        { label: 'Live site', url: '' }, // TODO: paste the OMNITRACK live address between the quotes
+        { label: 'GitHub', url: '' }     // TODO: paste the OMNITRACK GitHub address between the quotes
+      ],
+      hero: 'public/projects/omnitrack-cover.jpg',
+      heroAlt: 'MRL Omnitrack title card',
+      overview: [
+        'A freight company runs on small updates: a truck leaves, a parcel is delivered, a driver pays for fuel, someone asks for leave. When each of those lives in a different chat, sheet or notebook, dispatchers spend the day chasing information instead of using it.',
+        'The goal was one system with two doors. Administrators get an operations console, and drivers get a simple portal that works on a phone, both reading from the same data.'
+      ],
+      process: [
+        { type: 'text', heading: 'Two roles, two interfaces', body: [
+          'Each person only sees what their job needs. Administrators land on a console with the dashboard, shipments, fleet, drivers, customers, billing, reports and settings. Drivers land on a portal with home, my trips, expenses, my vehicle and profile. Anyone who opens the other role\u2019s address is sent back to their own side.'
+        ] },
+        { type: 'text', heading: 'A database that stays in sync', body: [
+          'Sign-in and driver accounts run on Supabase. When a driver starts or delivers a trip, the administrator sees it in the shipments table within about 15 seconds, and a driver\u2019s live status shows in the fleet view.',
+          'Drivers capture the receiver\u2019s signature and a delivery photo as proof of delivery, and attach receipt photos to expenses. Administrators can open both from the shipment or the approval.'
+        ] },
+        { type: 'text', heading: 'Approvals and notifications', body: [
+          'Leave requests and driver expenses arrive on one Approvals page, where an administrator can approve, reject or reopen each one. The driver is notified when a trip or vehicle is assigned, a trip is cancelled, or a request is decided.'
+        ] },
+        { type: 'text', heading: 'A viewer for the data', body: [
+          'I also built a small Node server that stores the prototype\u2019s state in a SQLite file, with a database viewer for live tables, an activity feed and a read-only SQL box, so I could check what the app was really saving.'
+        ] }
+      ],
+      outcome: [
+        'The result is a working end-to-end prototype of a small logistics operation: a shipment can be assigned, driven, proved and billed inside one system, with both roles looking at the same data.',
+        'It is still a prototype. Some administrator screens, such as billing and reports, are static mock-ups, and driver alerts only work while the app is open. Both are listed as next steps.'
+      ],
+      results: [
+        { value: 2, pad: 2, label: 'User roles' },
+        { value: 8, pad: 2, label: 'Admin modules' },
+        { value: 5, pad: 2, label: 'Driver screens' }
+      ]
+    }
+  },
+  {
     slug: 'e-barangay',
     title: 'E-Barangay',
     category: 'Web',

@@ -11,14 +11,10 @@
                                  the message already written. Many visitors have
                                  no email app set up, so nothing arrives.
                     'https://formspree.io/f/xxxxxxx'
-                                 sends for real through Formspree.
-                                 THIS IS THE CURRENT SETTING.
-                    'https://formspree.io/f/xxxxxxx'
-                                 paste your Formspree form address between the
-                                 quotes and the message is sent for real,
-                                 without leaving the page. The form already has
-                                 the spam trap and the success and error
-                                 messages Formspree needs.
+                                 sends for real through Formspree, without
+                                 leaving the page. THIS IS THE CURRENT SETTING.
+                                 The form already has the spam trap and the
+                                 success and error messages Formspree needs.
 
    Your email address is not here: it is in index.html, on the large link in
    the Contact section (search for data-copy-email).

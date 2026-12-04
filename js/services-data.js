@@ -38,7 +38,7 @@ window.TOOLKIT = [
   },
   {
     title: 'Tools',
-    items: ['Supabase', 'Netlify', 'Git', 'GitHub']
+    items: ['Supabase', 'Netlify', 'Node.js', 'Git', 'GitHub']
   },
   {
     title: 'Skills',
