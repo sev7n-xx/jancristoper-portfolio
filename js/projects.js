@@ -11,6 +11,10 @@
      alt          describes the picture for screen readers
      focus        optional: which part of the picture stays visible when the card
                   crops it, e.g. '30% 0%' (left/right, top/bottom). Default: centre.
+     cover        optional: { a, b, image, host, pos, ratio }. ratio (e.g. '16 / 9') is the shape of the
+                  screenshot window; leave it out for the default 16 / 10. Draws the card as a coloured cover
+                  (gradient a to b) with the screenshot framed on top, like a browser window.
+                  host is the address shown in the window bar (leave '' for a desktop app).
      url          where "View Project" goes (a case study, the live site, GitHub)
 
    The first project is shown large, the next small, then the rows alternate.
@@ -58,6 +62,7 @@ window.CATEGORIES = ['Web', 'Tools'];
 window.PROJECTS = [
   {
     slug: 'mrl-omnitrack',
+    cover: { a: '#1E3F73', b: '#6C94C9', image: 'public/projects/omnitrack-dashboard.jpg', host: 'mrl-omnitruck-bull.netlify.app', pos: '0% 0%', ratio: '16 / 9' },
     title: 'MRL OMNITRACK',
     category: 'Web',
     year: 2026,
@@ -121,6 +126,7 @@ window.PROJECTS = [
   },
   {
     slug: 'e-barangay',
+    cover: { a: '#17408C', b: '#3E9BE0', image: 'public/projects/ebarangay-login.jpg', host: 'e-barangay-online-request.netlify.app', pos: '50% 0%' },
     title: 'E-Barangay',
     category: 'Web',
     year: 2026,
@@ -177,6 +183,7 @@ window.PROJECTS = [
   },
   {
     slug: 'techspartan-pc-builder',
+    cover: { a: '#3A0A10', b: '#B3202A', image: 'public/projects/techspartan-hero.jpg', host: 'techspartan.netlify.app', pos: '50% 0%' },
     title: 'TechSpartan PC Builder',
     category: 'Web',
     year: 2025,
@@ -217,6 +224,7 @@ window.PROJECTS = [
   },
   {
     slug: 'e-barangay-desktop',
+    cover: { a: '#08473A', b: '#22A682', image: 'public/projects/tulong-resident-dashboard.jpg', host: '', pos: '0% 0%' },
     title: 'E-Barangay Desktop',
     category: 'Tools',
     year: 2026,

@@ -37,14 +37,37 @@
     link.href = p.url || '#';
 
     var media = el('span', 'work-card__media');
+    var cv = p.cover || null;
     var img = el('img', 'work-card__img');
-    img.src = p.image;
+    img.src = cv ? cv.image : p.image;
     img.alt = p.alt || p.title;
-    if (p.focus) img.style.objectPosition = p.focus;
+    if (cv && cv.pos) img.style.objectPosition = cv.pos;
+    else if (p.focus) img.style.objectPosition = p.focus;
     img.loading = i < 2 ? 'eager' : 'lazy';
     img.decoding = 'async';
     var bar = el('span', 'work-card__bar label', 'View Project');
-    media.appendChild(img);
+    if (cv) {
+      media.classList.add('has-cover');
+      media.style.setProperty('--cover-a', cv.a);
+      media.style.setProperty('--cover-b', cv.b);
+      var frame = el('span', 'cover-frame');
+      if (cv.host) {
+        var chrome = el('span', 'cover-chrome');
+        chrome.setAttribute('aria-hidden', 'true');
+        chrome.appendChild(el('i'));
+        chrome.appendChild(el('i'));
+        chrome.appendChild(el('i'));
+        chrome.appendChild(el('span', 'cover-url', cv.host));
+        frame.appendChild(chrome);
+      }
+      var shot = el('span', 'cover-shot');
+      if (cv.ratio) shot.style.aspectRatio = cv.ratio;
+      shot.appendChild(img);
+      frame.appendChild(shot);
+      media.appendChild(frame);
+    } else {
+      media.appendChild(img);
+    }
     media.appendChild(bar);
 
     var meta = el('span', 'work-card__meta label', p.category + ' · ' + p.year);
