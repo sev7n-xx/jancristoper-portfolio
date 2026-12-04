@@ -9,7 +9,6 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 
 ## Project links and facts (js/projects.js, search "TODO")
 4. GitHub address for each of the 4 projects (empty buttons are hidden until filled).
-5. Live address for Red Spartans Bulletin Prototype.
 6. TechSpartan live link is a one-deploy Netlify address (`6ab61e5d...--techspartan.netlify.app`). Replace it with the site's main address if you have one.
 7. **E-Barangay Desktop: Java or Python?** Your brief said Java; the screens and résumé say Python + Tkinter, and that is what the site says. Confirm and correct `tools` if needed.
 8. Confirm the "What I built" line on each project is accurate and say more if you like (it is based only on what the site already said you did).

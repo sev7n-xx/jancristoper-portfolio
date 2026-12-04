@@ -105,12 +105,12 @@ window.PROJECTS = [
           { image: 'public/projects/omnitrack-reports.jpg', alt: 'Corridor performance and fleet analytics report' }
         ] },
         { type: 'text', heading: 'Approvals, notifications and a data viewer', body: [
-          'Leave requests and driver expenses arrive on one Approvals page, where an administrator can approve, reject or reopen each one, and the driver is notified of the result. I also built a small Node server that stores the prototype\u2019s state in a SQLite file, with a database viewer for live tables and a read-only SQL box, so I could check what the app was really saving.'
+          'Leave requests and driver expenses arrive on one Approvals page, where an administrator can approve, reject or reopen each one, and the driver is notified of the result. I also built a small Node server that stores the system\u2019s state in a SQLite file, with a database viewer for live tables and a read-only SQL box, so I could check what the system was really saving.'
         ] }
       ],
       outcome: [
-        'The result is a working end-to-end prototype of a small logistics operation: a shipment can be assigned, driven, proved and billed inside one system, with both roles looking at the same data.',
-        'It is still a prototype. Some administrator screens, such as billing and reports, are static mock-ups, and driver alerts only work while the app is open. Both are listed as next steps.'
+        'The result is a working system for a small logistics operation: a shipment can be assigned, driven, proved and billed inside one place, with both roles looking at the same data.',
+        'Some back-office screens, such as billing and reports, still show sample data, and driver alerts only work while the app is open. Both are next on my list.'
       ],
       results: [
         { value: 2, pad: 2, label: 'User roles' },
@@ -255,53 +255,6 @@ window.PROJECTS = [
       ],
       outcome: [
         'This version taught me what the barangay really needs, and it became the starting point for the connected web system, E-Barangay.'
-      ]
-    }
-  },
-  {
-    slug: 'red-spartans-bulletin-prototype',
-    title: 'Red Spartans Bulletin Prototype',
-    category: 'Web',
-    year: 2026,
-    description: 'A clickable design prototype for the student announcement portal: dashboard, alerts, saved notices and an admin side.',
-    image: 'public/projects/bulletin-dashboard.jpg',
-    alt: 'Student dashboard of the Red Spartans Bulletin prototype, in red and white',
-    focus: '30% 0%',
-    url: 'project.html?slug=red-spartans-bulletin-prototype',
-    study: {
-      summary: 'The screens I designed first: how a student reads, saves and gets alerted about campus announcements, and how staff post them.',
-      client: 'BatStateU JPLPC Malvar',
-      role: 'Designer',
-      built: 'I designed the screens: the student dashboard, announcements, alerts and saved notices, the administrator side, and a mobile version of each.',
-      tools: 'Stitch, HTML, Tailwind CSS',
-      links: [
-        { label: 'Live site', url: '' }, // TODO: paste the prototype\u2019s live address between the quotes
-        { label: 'GitHub', url: '' }     // TODO: paste the Bulletin GitHub address between the quotes
-      ],
-      hero: 'public/projects/bulletin-dashboard.jpg',
-      heroAlt: 'Student dashboard of the Red Spartans Bulletin prototype',
-      overview: [
-        'Before writing the real portal, I needed to decide what it should feel like and what each person needs to see. This prototype is that first answer, drawn as full screens for both students and administrators.'
-      ],
-      process: [
-        { type: 'text', body: [
-          'The student side opens on a dashboard: what is new today, what is urgent, what you saved, and what you have not read yet. Urgent advisories get their own highlighted banner so a class suspension is never buried.'
-        ] },
-        { type: 'full', image: 'public/projects/bulletin-announcements.jpg', alt: 'The all announcements page with category filters', caption: 'Announcements, filterable by department and category.' },
-        { type: 'text', body: [
-          'The administrator side lets staff create, edit and delete announcements, with a confirmation screen after each action. The prototype also covers sign in, registration, password recovery, notifications, saved items and profiles.'
-        ] },
-        { type: 'pair', images: [
-          { image: 'public/projects/bulletin-login.jpg', alt: 'Sign-in screen' },
-          { image: 'public/projects/bulletin-create.jpg', alt: 'Create announcement screen for administrators' }
-        ] },
-        { type: 'text', body: [
-          'Students mostly read on their phones, so every screen was also drawn for mobile: a full notice with its category and attachments, an alerts feed with urgent items pinned first, and saved bookmarks you can open offline.'
-        ] },
-        { type: 'full', image: 'public/projects/bulletin-mobile.jpg', alt: 'Three phone screens: a notice detail, the alerts feed and saved bookmarks', caption: 'Mobile screens: notice detail, alerts and saved bookmarks.' }
-      ],
-      outcome: [
-        'The prototype gave me one clear picture to build from. It became the reference for the working Red Spartans Bulletin portal.'
       ]
     }
   }
