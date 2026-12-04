@@ -62,8 +62,8 @@ window.PROJECTS = [
     category: 'Web',
     year: 2026,
     description: 'A logistics operations console for shipments, fleet, drivers and billing, with a phone-friendly driver portal.',
-    image: 'public/projects/omnitrack-cover.jpg',
-    alt: 'MRL Omnitrack title card on a navy background',
+    image: 'public/projects/omnitrack-card.jpg',
+    alt: 'MRL OMNITRACK operations dashboard with shipment totals, a freight volume chart and a status split',
     url: 'project.html?slug=mrl-omnitrack',
     study: {
       summary: 'One system where dispatchers manage shipments, fleet and drivers, and drivers log trips, expenses and deliveries from their phones.',
@@ -72,11 +72,11 @@ window.PROJECTS = [
       built: 'I built both sides of the system: the administrator console and the driver portal, and the Supabase database, login and approval flow behind them.',
       tools: 'HTML, Tailwind CSS, JavaScript, Supabase, Node.js, SQLite, Netlify',
       links: [
-        { label: 'Live site', url: '' }, // TODO: paste the OMNITRACK live address between the quotes
-        { label: 'GitHub', url: '' }     // TODO: paste the OMNITRACK GitHub address between the quotes
+        { label: 'Live site', url: 'https://mrl-omnitruck-bull.netlify.app/' },
+        { label: 'GitHub', url: '' } // TODO: paste the OMNITRACK GitHub address between the quotes
       ],
-      hero: 'public/projects/omnitrack-cover.jpg',
-      heroAlt: 'MRL Omnitrack title card',
+      hero: 'public/projects/omnitrack-dashboard.jpg',
+      heroAlt: 'MRL OMNITRACK operations dashboard',
       overview: [
         'A freight company runs on small updates: a truck leaves, a parcel is delivered, a driver pays for fuel, someone asks for leave. When each of those lives in a different chat, sheet or notebook, dispatchers spend the day chasing information instead of using it.',
         'The goal was one system with two doors. Administrators get an operations console, and drivers get a simple portal that works on a phone, both reading from the same data.'
@@ -85,15 +85,27 @@ window.PROJECTS = [
         { type: 'text', heading: 'Two roles, two interfaces', body: [
           'Each person only sees what their job needs. Administrators land on a console with the dashboard, shipments, fleet, drivers, customers, billing, reports and settings. Drivers land on a portal with home, my trips, expenses, my vehicle and profile. Anyone who opens the other role\u2019s address is sent back to their own side.'
         ] },
-        { type: 'text', heading: 'A database that stays in sync', body: [
-          'Sign-in and driver accounts run on Supabase. When a driver starts or delivers a trip, the administrator sees it in the shipments table within about 15 seconds, and a driver\u2019s live status shows in the fleet view.',
-          'Drivers capture the receiver\u2019s signature and a delivery photo as proof of delivery, and attach receipt photos to expenses. Administrators can open both from the shipment or the approval.'
+        { type: 'pair', images: [
+          { image: 'public/projects/omnitrack-login.jpg', alt: 'Sign-in page with an Admin and Employee switch' },
+          { image: 'public/projects/omnitrack-drivers.jpg', alt: 'Drivers and crew dispatch page with driver status, safety index and assigned rig' }
         ] },
-        { type: 'text', heading: 'Approvals and notifications', body: [
-          'Leave requests and driver expenses arrive on one Approvals page, where an administrator can approve, reject or reopen each one. The driver is notified when a trip or vehicle is assigned, a trip is cancelled, or a request is decided.'
+        { type: 'text', heading: 'Shipments you can follow', body: [
+          'The shipments page is the dispatcher\u2019s main screen: every consignment with its route, assigned driver and unit, ETA and status, filterable by origin, destination and date. When a driver starts or delivers a trip, it shows up here within about 15 seconds.'
         ] },
-        { type: 'text', heading: 'A viewer for the data', body: [
-          'I also built a small Node server that stores the prototype\u2019s state in a SQLite file, with a database viewer for live tables, an activity feed and a read-only SQL box, so I could check what the app was really saving.'
+        { type: 'full', image: 'public/projects/omnitrack-shipments.jpg', alt: 'Freight shipments table with status tabs, filters, routes, drivers and amounts', caption: 'Shipments and waybills: status tabs, filters and one row per consignment.' },
+        { type: 'text', heading: 'Fleet and drivers, live', body: [
+          'The fleet view shows each unit\u2019s health and maintenance status, and a unit with an assigned driver shows that driver\u2019s live status. Drivers capture the receiver\u2019s signature and a delivery photo as proof of delivery, and attach receipt photos to expenses.'
+        ] },
+        { type: 'full', image: 'public/projects/omnitrack-fleet.jpg', alt: 'Fleet and asset telematics page with unit list and health status', caption: 'Fleet and telematics: unit status, depot and maintenance at a glance.' },
+        { type: 'text', heading: 'Billing and reports', body: [
+          'Back-office staff get invoicing with an accounts-receivable summary, and a reports page for on-time rate, fuel use and route margins.'
+        ] },
+        { type: 'pair', images: [
+          { image: 'public/projects/omnitrack-billing.jpg', alt: 'Freight invoicing page with receivables summary and invoice table' },
+          { image: 'public/projects/omnitrack-reports.jpg', alt: 'Corridor performance and fleet analytics report' }
+        ] },
+        { type: 'text', heading: 'Approvals, notifications and a data viewer', body: [
+          'Leave requests and driver expenses arrive on one Approvals page, where an administrator can approve, reject or reopen each one, and the driver is notified of the result. I also built a small Node server that stores the prototype\u2019s state in a SQLite file, with a database viewer for live tables and a read-only SQL box, so I could check what the app was really saving.'
         ] }
       ],
       outcome: [

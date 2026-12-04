@@ -22,6 +22,6 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 13. Optional: replace `public/brand/og-image.jpg` (a ready-made draft is included) with your own 1200 x 630 image.
 
 ## MRL OMNITRACK (added)
-14. Paste the live and GitHub addresses in js/projects.js (search "OMNITRACK"). Empty buttons stay hidden.
+14. Live site is set (https://mrl-omnitruck-bull.netlify.app/). Paste the GitHub address in js/projects.js (search "OMNITRACK"). An empty button stays hidden.
 15. Confirm the client name ("Mabuhay Regional Logistics"). If it is not a real client, change it to "Personal project".
-16. The card uses a title image (public/projects/omnitrack-cover.jpg), because screenshots could not be taken without internet. Replace it with a real screenshot, and add 2 to 3 more as `full` or `pair` blocks in the Process list.
+16. OMNITRACK screenshots are of the admin screens and sign-in. If you want driver-portal screenshots too (Home, My Trips), take them on your phone from the live site and add them as a `pair` in the Process list.
