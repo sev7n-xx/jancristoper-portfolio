@@ -33,6 +33,7 @@
     var max = root.scrollHeight - window.innerHeight;
     var progress = max > 0 ? Math.min(1, y / max) : 0;
     if (bar) bar.style.transform = 'scaleX(' + progress + ')';
+    nav.classList.toggle('is-scrolled', y > 8); // a hairline and a soft blur once the page has moved
 
     if (menuOpen) {
       lastY = y;

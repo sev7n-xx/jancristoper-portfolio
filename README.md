@@ -163,3 +163,13 @@ Effects only: no colour, font, size or position was changed. Delete the `motion.
 - **Hover:** buttons press in, neighbouring nav / footer / social links step back, the project "View Project" bar slides up and the title leans in, other cards soften while one is hovered.
 - **Reduced motion:** `motion.js` does nothing at all, so those visitors see the page exactly as before.
 - Easing, distance and stagger live in `css/tokens.css` (`--ease-out`, `--rise`, `--stagger`, `--cursor-*`).
+
+## Dev Arcade (hidden mini games)
+
+A hidden modal with five games: **Catch the Stack**, **Bug Squasher**, **Merge Conflict**, **Flappy Deploy** and **Typing Sprint**. It opens from the footer's **Play Arcade** button, or by clicking the footer crest three times.
+
+- `js/game.js` is the shell: dialog, header buttons, game tabs, HUD, shared `#0b1628` canvas, pause (tab switch or **P**), Web Audio sound (muted by default) and a best score per game in `localStorage` (`jfp-arcade-best-<id>`).
+- `js/games/*.js` hold one game each. A game registers itself on `window.DevArcade.games` (tab order = script order in index.html) and receives a small `api` (canvas, HUD, sound, popups, `over()`).
+- `css/components/game.css` styles it; the signal colours are the `--game-*` tokens in `css/tokens.css`.
+- Text to tweak: tech pills in `TAGS` (`games/catch.js`), typing snippets in `SNIPPETS` (`games/typing.js`), the merge ladder in `LADDER` (`games/merge.js`).
+- To remove it: delete `js/game.js`, `js/games/`, `css/components/game.css`, the `Play` button and `footer__actions` wrapper in the footer, and the game `<link>` and `<script>` tags.

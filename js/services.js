@@ -22,6 +22,34 @@
     return n < 10 ? '0' + n : String(n);
   }
 
+  /* ------------------------------------------------------- contact deep link */
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function goToContact(event, s) {
+    if ((s.url || '#contact') !== '#contact') return;
+    var target = document.getElementById('contact');
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    try { window.history.replaceState(null, '', '#contact'); } catch (e) {}
+
+    var box = document.getElementById('contact-message');
+    if (!box) return;
+    var line = s.inquiry || ('Hi Jancristoper, I\u2019d like to talk about ' + s.name.toLowerCase() + '. ');
+    // only ever replace an empty box, or a line this same feature wrote earlier
+    if (!box.value.trim() || box.getAttribute('data-prefill') === box.value) {
+      box.value = line;
+      box.setAttribute('data-prefill', line);
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    window.setTimeout(function () {
+      if (box.offsetParent === null) return; // the form is showing its thank-you
+      box.focus({ preventScroll: true });
+      try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) {}
+    }, reduceMotion ? 0 : 700);
+  }
+
   /* ------------------------------------------------------------- services */
 
   if (list) {
@@ -41,6 +69,8 @@
       nameWrap.insertAdjacentHTML('beforeend', '<svg class="service__arrow" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 8h38M31 1l7 7-7 7"/></svg>');
 
       var desc = el('span', 'service__desc', s.description);
+
+      link.addEventListener('click', function (event) { goToContact(event, s); });
 
       link.appendChild(num);
       link.appendChild(nameWrap);

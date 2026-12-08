@@ -102,6 +102,7 @@
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/scene.css">
   <link rel="stylesheet" href="css/components/motion.css">
+  <link rel="stylesheet" href="css/components/game.css">
 
   <script src="js/content.js"></script>
   <script src="js/components.js" defer></script>
@@ -123,6 +124,12 @@
   <script src="js/footer-scene.js" defer></script>
   <script src="js/tilt.js" defer></script>
   <script src="js/motion.js" defer></script>
+  <script src="js/games/catch.js" defer></script>
+  <script src="js/games/bugs.js" defer></script>
+  <script src="js/games/merge.js" defer></script>
+  <script src="js/games/flappy.js" defer></script>
+  <script src="js/games/typing.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +200,7 @@
               <span class="hero__line"><span class="hero__line-inner" style="--d: 390ms"><em>quiet</em> care.</span></span>
             </h1>
 
-            <p class="hero__lede" data-reveal style="--d: 800ms">I build full-stack web and desktop systems&mdash;from logistics consoles to barangay portals&mdash;using JavaScript, Java, Python, and Supabase.</p>
+            <p class="hero__lede" data-reveal style="--d: 800ms">I build full-stack web and desktop systems&mdash;from logistics consoles to barangay portals&mdash;using JavaScript, Java, Python and Supabase.</p>
 
             <p class="hero__credential" data-reveal style="--d: 920ms">
               <site-logo variant="navy" size="sm"></site-logo>
@@ -339,6 +346,7 @@
     <!-- ===================================================== CONTACT
          Your email address appears three times on the big link below: in the
          href, in data-copy-email and as the visible text. Change all three.
+         The Copy button next to it copies whatever data-copy-email holds.
          Availability, reply time and social links: js/contact-data.js. -->
     <section class="section section--white contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
@@ -347,9 +355,12 @@
         <h2 class="contact__title" id="contact-title">Let&rsquo;s build something <em>timeless</em>.</h2>
 
         <div class="contact__email-block">
-          <a class="text-link contact__email" href="mailto:jancristoperf@gmail.com" data-copy-email="jancristoperf@gmail.com" aria-describedby="contact-copy-hint">jancristoperf@gmail.com</a>
-          <p class="label contact__copied" role="status" data-copied></p>
-          <p class="visually-hidden" id="contact-copy-hint">Selecting this copies the address to your clipboard. If that is not possible, your email app opens instead.</p>
+          <div class="contact__email-row">
+            <a class="text-link contact__email" href="mailto:jancristoperf@gmail.com" data-copy-email="jancristoperf@gmail.com">jancristoperf@gmail.com</a>
+            <button class="contact__copy label" type="button" data-copy-button aria-describedby="contact-copy-hint">Copy</button>
+          </div>
+          <p class="visually-hidden" role="status" data-copied></p>
+          <p class="visually-hidden" id="contact-copy-hint">Copies the email address to your clipboard. The address itself opens your email app.</p>
         </div>
 
         <div class="grid contact__columns">
@@ -367,19 +378,19 @@
 
               <div class="field">
                 <label class="label field__label" for="contact-name">Name</label>
-                <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+                <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="contact-name-error">
                 <p class="field__error" id="contact-name-error" aria-live="polite"></p>
               </div>
 
               <div class="field">
                 <label class="label field__label" for="contact-email">Email</label>
-                <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+                <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" inputmode="email" required aria-describedby="contact-email-error">
                 <p class="field__error" id="contact-email-error" aria-live="polite"></p>
               </div>
 
               <div class="field">
                 <label class="label field__label" for="contact-message">Message</label>
-                <textarea class="field__input" id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error"></textarea>
+                <textarea class="field__input" id="contact-message" name="message" rows="3" placeholder="Tell me about your project, idea or question" required aria-describedby="contact-message-error"></textarea>
                 <p class="field__error" id="contact-message-error" aria-live="polite"></p>
               </div>
 
@@ -453,7 +464,13 @@
 
       <div class="footer__bottom">
         <p class="footer__legal">&copy; 2026 <span class="footer__legal-name">Jancristoper F. Paulasa</span>. All rights reserved.</p>
-        <a class="text-link text-link--quiet label footer__link" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        <div class="footer__actions">
+          <button class="footer__arcade label" type="button" data-game-open aria-haspopup="dialog">
+            <svg class="footer__arcade-icon" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+            <span>Play Arcade</span>
+          </button>
+          <a class="text-link text-link--quiet label footer__link" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        </div>
       </div>
 
     </div>

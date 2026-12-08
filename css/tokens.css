@@ -18,6 +18,19 @@
   /* Mist at low opacity: the hairline on Navy / Midnight surfaces. */
   --mist-on-dark: rgb(227 231 237 / 0.18);
 
+  /* ---- Game accents: used ONLY inside the "Catch the Stack" dialog --------
+     (css/components/game.css, js/game.js). Functional signal colours so a
+     hazard and a bonus never read as a normal tech pill. Not for the site. */
+  --game-hazard: #f87171;                  /* bugs, lost lives */
+  --game-hazard-glow: rgb(248 113 113 / 0.45);
+  --game-gold: #FBBF24;                    /* rare bonus pills */
+  --game-gold-glow: rgb(251 191 36 / 0.45);
+  --game-scrim: rgb(3 10 22 / 0.86);       /* darker-than-midnight backdrop */
+  --game-canvas: #0b1628;                  /* the one canvas colour shared by every arcade game */
+  --game-ok: #34d399;                      /* emerald: patched, correct, healthy */
+  --game-ok-glow: rgb(52 211 153 / 0.4);
+  --game-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; /* code snippets only */
+
   /* ---- Typefaces: two, never more ----------------------------------------- */
   --font-display: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

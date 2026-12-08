@@ -17,7 +17,8 @@
                   host is the address shown in the window bar (leave '' for a desktop app).
      stack        short list of technologies, shown as compact tags on the card
      links        buttons under the card: [ { label: 'Live Demo', url: '...' }, { label: 'GitHub', url: '...' } ].
-                  A link with an empty url is simply not shown.
+                  A link with an empty url is simply not shown. Add internal: true for a link to a page on this site
+                  (it opens in the same tab instead of a new one).
      url          where "View Project" goes (a case study, the live site, GitHub)
 
    Cards sit in a two-column grid. Numbers (01, 02 ...) follow the order of this list.
@@ -202,7 +203,10 @@ window.PROJECTS = [
     alt: 'E-Barangay Tulong System resident dashboard with report counts and emergency alerts',
     focus: '50% 0%',
     stack: ['Python', 'Tkinter', 'Matplotlib', 'ReportLab'],
-    links: [],
+    // no public repo address yet, so the card links to its case study; swap this for a GitHub link when you have one
+    links: [
+      { label: 'View Details', url: 'project.html?slug=e-barangay-desktop', internal: true }
+    ],
     url: 'project.html?slug=e-barangay-desktop',
     study: {
       summary: 'An earlier, all-in-one barangay management app for Barangay San Vicente, built as a desktop program.',

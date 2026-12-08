@@ -27,27 +27,52 @@
   /* ============================================================ 1. COPY */
 
   var emailLink = section.querySelector('[data-copy-email]');
-  var copiedLabel = section.querySelector('[data-copied]');
+  var copyButton = section.querySelector('[data-copy-button]');
+  var copiedLabel = section.querySelector('[data-copied]'); // read out by screen readers only
   var EMAIL = emailLink ? emailLink.getAttribute('data-copy-email') : '';
   var copiedTimer = null;
 
-  function showCopied() {
-    copiedLabel.textContent = 'Copied';
-    window.clearTimeout(copiedTimer);
-    copiedTimer = window.setTimeout(function () {
-      copiedLabel.textContent = '';
-    }, 2200);
+  // the clipboard API needs a secure page; the old way covers the rest
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var box = el('textarea');
+      box.value = text;
+      box.setAttribute('readonly', '');
+      box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+      document.body.removeChild(box);
+      if (ok) resolve(); else reject(new Error('copy refused'));
+    });
   }
 
-  if (emailLink && copiedLabel && EMAIL) {
-    emailLink.addEventListener('click', function (event) {
-      // No clipboard here? Do nothing special: the link opens the email app.
-      if (!navigator.clipboard) return;
+  function flashButton(text, copied) {
+    copyButton.textContent = text;
+    copyButton.classList.toggle('is-copied', copied);
+    if (copiedLabel) copiedLabel.textContent = copied ? 'Email address copied to clipboard.' : '';
+    window.clearTimeout(copiedTimer);
+    copiedTimer = window.setTimeout(function () {
+      copyButton.textContent = 'Copy';
+      copyButton.classList.remove('is-copied');
+      if (copiedLabel) copiedLabel.textContent = '';
+    }, 2000);
+  }
 
-      event.preventDefault();
-      navigator.clipboard.writeText(EMAIL).then(showCopied, function () {
-        // copying was refused, so fall back to opening the email app
-        window.location.href = 'mailto:' + EMAIL;
+  if (emailLink && copyButton && EMAIL) {
+    copyButton.addEventListener('click', function () {
+      copyText(EMAIL).then(function () {
+        flashButton('Copied!', true);
+      }, function () {
+        // copying was refused: select the address so Ctrl+C or a long press works
+        var range = document.createRange();
+        range.selectNodeContents(emailLink);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        flashButton('Select & copy', false);
       });
     });
   }

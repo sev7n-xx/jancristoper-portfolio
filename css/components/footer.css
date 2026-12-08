@@ -108,3 +108,46 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* ---- Arcade trigger: an outlined pill with a play glyph, easy to find, still quiet ---- */
+.footer__arcade {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 18px;
+  border: var(--hairline-width) solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+}
+
+.footer__arcade-icon {
+  width: 9px;
+  height: 11px;
+  color: var(--steel);
+  transition: color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.footer__arcade:hover,
+.footer__arcade:focus-visible {
+  border-color: var(--white);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.footer__arcade:hover .footer__arcade-icon,
+.footer__arcade:focus-visible .footer__arcade-icon {
+  color: var(--white);
+  transform: translateX(2px);
+}
+
+.footer__arcade:focus-visible {
+  outline: var(--hairline-width) solid var(--steel);
+  outline-offset: 3px;
+}

@@ -101,9 +101,13 @@
       actions.forEach(function (l) {
         var a = el('a', 'text-link work-card__action', l.label + ' \u2197');
         a.href = l.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.setAttribute('aria-label', l.label + ': ' + p.title + ' (opens in a new tab)');
+        if (l.internal) {
+          a.setAttribute('aria-label', l.label + ': ' + p.title);
+        } else {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.setAttribute('aria-label', l.label + ': ' + p.title + ' (opens in a new tab)');
+        }
         row.appendChild(a);
       });
       card.appendChild(row);

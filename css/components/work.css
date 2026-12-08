@@ -134,7 +134,10 @@
   transform: scale(1.03);
 }
 
-.work-card__link:hover .work-card__bar,
+/* One indicator at a time: with a mouse, the floating "View" cursor disc says it
+   (js/motion.js adds .m-cursor-on). Keyboard focus and touch have no cursor,
+   so they get the bar instead. */
+html:not(.m-cursor-on) .work-card__link:hover .work-card__bar,
 .work-card__link:focus-visible .work-card__bar {
   opacity: 1;
 }
