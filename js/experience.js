@@ -29,7 +29,7 @@
 
   var thead = el('thead', 'exp-table__head');
   var hr = el('tr');
-  ['Years', 'Role and company', 'What I did'].forEach(function (t) {
+  ['Years', 'Role and Project', 'What I did'].forEach(function (t) {
     var th = el('th', 'exp-table__th label', t);
     th.scope = 'col';
     hr.appendChild(th);
