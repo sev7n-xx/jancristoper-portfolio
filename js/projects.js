@@ -15,12 +15,14 @@
                   screenshot window; leave it out for the default 16 / 10. Draws the card as a coloured cover
                   (gradient a to b) with the screenshot framed on top, like a browser window.
                   host is the address shown in the window bar (leave '' for a desktop app).
+     stack        short list of technologies, shown as compact tags on the card
+     links        buttons under the card: [ { label: 'Live Demo', url: '...' }, { label: 'GitHub', url: '...' } ].
+                  A link with an empty url is simply not shown.
      url          where "View Project" goes (a case study, the live site, GitHub)
 
-   The first project is shown large, the next small, then the rows alternate.
-   Numbers (01, 02 ...) follow the order of this list.
+   Cards sit in a two-column grid. Numbers (01, 02 ...) follow the order of this list.
    Write every study in the first person ("I built ...") about your own part
-   only. Do not state a team size, and do not claim work you did not do.
+   only. Every project here was built solo; do not state a team size, and do not claim work you did not do.
 
    CASE STUDY PAGE (project.html?slug=<slug>)
    Every project gets a case-study page from the same template. Add a `slug`
@@ -69,11 +71,15 @@ window.PROJECTS = [
     description: 'A logistics operations console for shipments, fleet, drivers and billing, with a phone-friendly driver portal.',
     image: 'public/projects/omnitrack-card.jpg',
     alt: 'MRL OMNITRACK operations dashboard with shipment totals, a freight volume chart and a status split',
+    stack: ['HTML', 'Tailwind CSS', 'JavaScript', 'Supabase', 'Node.js', 'SQLite'],
+    links: [
+      { label: 'Live Demo', url: 'https://mrl-omnitruck-bull.netlify.app/' }
+    ],
     url: 'project.html?slug=mrl-omnitrack',
     study: {
       summary: 'One system where dispatchers manage shipments, fleet and drivers, and drivers log trips, expenses and deliveries from their phones.',
-      client: 'Mabuhay Regional Logistics', // TODO: confirm the client name, or write \u201cPersonal project\u201d if it is not a real client
-      role: 'Full stack developer',
+      client: 'Academic project',
+      role: 'Solo full stack developer',
       built: 'I built both sides of the system: the administrator console and the driver portal, and the Supabase database, login and approval flow behind them.',
       tools: 'HTML, Tailwind CSS, JavaScript, Supabase, Node.js, SQLite, Netlify',
       links: [
@@ -133,11 +139,15 @@ window.PROJECTS = [
     description: 'A document request system for San Vicente, Sto. Tomas, with a resident website and an office app.',
     image: 'public/projects/ebarangay-login.jpg',
     alt: 'E-Barangay sign-in page over a photo of the campus gate',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Java', 'Supabase'],
+    links: [
+      { label: 'Live Demo', url: 'https://e-barangay-online-request.netlify.app/' }
+    ],
     url: 'project.html?slug=e-barangay',
     study: {
       summary: 'A website and an office app that let residents request barangay documents without queuing at the hall.',
       client: 'Barangay San Vicente, Sto. Tomas, Batangas',
-      role: 'Full stack developer',
+      role: 'Solo full stack developer',
       built: 'I built the resident website and the Supabase database behind it, and designed the request flow that collects each document\u2019s details once.',
       tools: 'HTML, CSS, JavaScript, Java, Supabase, Netlify',
       links: [
@@ -182,47 +192,6 @@ window.PROJECTS = [
     }
   },
   {
-    slug: 'techspartan-pc-builder',
-    cover: { a: '#3A0A10', b: '#B3202A', image: 'public/projects/techspartan-hero.jpg', host: 'techspartan.netlify.app', pos: '50% 0%' },
-    title: 'TechSpartan PC Builder',
-    category: 'Web',
-    year: 2025,
-    description: 'A budget-based PC build recommender with bottleneck estimates, example builds and a parts guide.',
-    image: 'public/projects/techspartan-hero.jpg',
-    alt: 'TechSpartan PC Builder home page with the red Spartan logo',
-    url: 'project.html?slug=techspartan-pc-builder',
-    study: {
-      summary: 'A website that turns a budget and a few preferences into a balanced PC build, and warns when one part would hold back another.',
-      client: 'BatStateU JPLPC Malvar',
-      role: 'Developer',
-      built: 'I built the single-page site, the builder form and the plain JavaScript recommendation script, then added example builds, a parts guide, FAQ, privacy and terms pages, a members page, a loading screen and a chat helper.',
-      tools: 'HTML, CSS, JavaScript',
-      links: [
-        // TODO: this address is a one-deploy Netlify link. Replace it with the site's main Netlify address if you have one.
-        { label: 'Live site', url: 'https://6ab61e5d8daf82e8857a91cf--techspartan.netlify.app/' },
-        { label: 'GitHub', url: '' } // TODO: paste the TechSpartan GitHub address between the quotes
-      ],
-      hero: 'public/projects/techspartan-hero.jpg',
-      heroAlt: 'TechSpartan PC Builder home page',
-      overview: [
-        'Choosing PC parts is confusing for first-time buyers: it is hard to tell whether a processor and graphics card suit each other, or how far a budget will stretch.',
-        'I built a single-page site where you enter a budget, pick CPU and GPU brands, RAM size and a performance level, and get a recommended build back.'
-      ],
-      process: [
-        { type: 'text', body: [
-          'The builder form feeds a small recommendation script written in plain JavaScript. It also compares CPU and GPU tiers to give an approximate bottleneck estimate, so a buyer can see when one part limits the other.'
-        ] },
-        { type: 'full', image: 'public/projects/techspartan-builder.jpg', alt: 'The PC Builder form with budget and preference fields', caption: 'The builder form: budget, brands, RAM and performance level.' },
-        { type: 'text', body: [
-          'Around the builder I added example builds, a parts information section, FAQ, privacy and terms pages, a members page, a loading screen and a chat helper.'
-        ] }
-      ],
-      outcome: [
-        'The result is a friendly, no-framework site that gives a sensible starting build in a few clicks and explains the trade-offs.'
-      ]
-    }
-  },
-  {
     slug: 'e-barangay-desktop',
     cover: { a: '#08473A', b: '#22A682', image: 'public/projects/tulong-resident-dashboard.jpg', host: '', pos: '0% 0%' },
     title: 'E-Barangay Desktop',
@@ -232,11 +201,13 @@ window.PROJECTS = [
     image: 'public/projects/tulong-resident-dashboard.jpg',
     alt: 'E-Barangay Tulong System resident dashboard with report counts and emergency alerts',
     focus: '50% 0%',
+    stack: ['Python', 'Tkinter', 'Matplotlib', 'ReportLab'],
+    links: [],
     url: 'project.html?slug=e-barangay-desktop',
     study: {
       summary: 'An earlier, all-in-one barangay management app for Barangay San Vicente, built as a desktop program.',
       client: 'Barangay San Vicente, Sto. Tomas, Batangas',
-      role: 'Developer',
+      role: 'Solo developer',
       built: 'I built the desktop program: the resident side for filing and tracking reports and requests, and the official side for managing reports, with analytics charts and CSV and PDF export.',
       tools: 'Python, Tkinter, Matplotlib, ReportLab', // TODO: confirm. Your brief called this a Java app, but the screens and the r\u00e9sum\u00e9 say Python and Tkinter.
       links: [
@@ -263,6 +234,50 @@ window.PROJECTS = [
       ],
       outcome: [
         'This version taught me what the barangay really needs, and it became the starting point for the connected web system, E-Barangay.'
+      ]
+    }
+  },
+  {
+    slug: 'techspartan-pc-builder',
+    cover: { a: '#3A0A10', b: '#B3202A', image: 'public/projects/techspartan-hero.jpg', host: 'techspartan.netlify.app', pos: '50% 0%' },
+    title: 'TechSpartan PC Builder',
+    category: 'Web',
+    year: 2025,
+    description: 'A budget-based PC build recommender with bottleneck estimates, example builds and a parts guide.',
+    image: 'public/projects/techspartan-hero.jpg',
+    alt: 'TechSpartan PC Builder home page with the red Spartan logo',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: [
+      { label: 'Live Demo', url: 'https://techspartan.netlify.app/' }
+    ],
+    url: 'project.html?slug=techspartan-pc-builder',
+    study: {
+      summary: 'A website that turns a budget and a few preferences into a balanced PC build, and warns when one part would hold back another.',
+      client: 'BatStateU JPLPC Malvar',
+      role: 'Solo developer',
+      built: 'I built the single-page site, the builder form and the plain JavaScript recommendation script, then added example builds, a parts guide, FAQ, privacy and terms pages, a members page, a loading screen and a chat helper.',
+      tools: 'HTML, CSS, JavaScript',
+      links: [
+        { label: 'Live site', url: 'https://techspartan.netlify.app/' },
+        { label: 'GitHub', url: '' } // TODO: paste the TechSpartan GitHub address between the quotes
+      ],
+      hero: 'public/projects/techspartan-hero.jpg',
+      heroAlt: 'TechSpartan PC Builder home page',
+      overview: [
+        'Choosing PC parts is confusing for first-time buyers: it is hard to tell whether a processor and graphics card suit each other, or how far a budget will stretch.',
+        'I built a single-page site where you enter a budget, pick CPU and GPU brands, RAM size and a performance level, and get a recommended build back.'
+      ],
+      process: [
+        { type: 'text', body: [
+          'The builder form feeds a small recommendation script written in plain JavaScript. It also compares CPU and GPU tiers to give an approximate bottleneck estimate, so a buyer can see when one part limits the other.'
+        ] },
+        { type: 'full', image: 'public/projects/techspartan-builder.jpg', alt: 'The PC Builder form with budget and preference fields', caption: 'The builder form: budget, brands, RAM and performance level.' },
+        { type: 'text', body: [
+          'Around the builder I added example builds, a parts information section, FAQ, privacy and terms pages, a members page, a loading screen and a chat helper.'
+        ] }
+      ],
+      outcome: [
+        'The result is a friendly, no-framework site that gives a sensible starting build in a few clicks and explains the trade-offs.'
       ]
     }
   }

@@ -228,7 +228,7 @@
     var aspect = w / h;
     var proj = perspective(0.9, aspect, 0.1, 50);
 
-    // the form sits right of centre on wide screens, behind the portrait
+    // the form sits right of centre on wide screens, anchoring the right side of the hero
     var cx = aspect > 1.1 ? aspect * 0.9 : 0.45;
     var cy = aspect > 1.1 ? 0.15 : 1.9;
     var size = aspect > 1.1 ? 1.9 : 0.8;

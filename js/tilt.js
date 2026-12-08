@@ -1,6 +1,5 @@
 /* ==========================================================================
-   TILT: 3D hover tilt on the project cards, and a little depth on the hero
-   portrait. Pointer devices only; switched off for reduced motion.
+   TILT: 3D hover tilt on the project cards. Pointer devices only; switched off for reduced motion.
    Cards are built later by work.js, so events are delegated on the grid.
    ========================================================================== */
 
@@ -54,25 +53,6 @@
     grid.addEventListener('pointerleave', function () {
       if (active) reset(active);
       active = null;
-    });
-  }
-
-  /* ----------------------------------------------------------- hero portrait */
-
-  var hero = document.querySelector('.hero');
-  var portrait = document.querySelector('.hero__portrait site-portrait');
-
-  if (hero && portrait) {
-    hero.addEventListener('pointermove', function (event) {
-      var r = hero.getBoundingClientRect();
-      var nx = (event.clientX - r.left) / r.width - 0.5;
-      var ny = (event.clientY - r.top) / r.height - 0.5;
-      portrait.style.setProperty('--p-y', (nx * 8).toFixed(2) + 'deg');
-      portrait.style.setProperty('--p-x', (-ny * 6).toFixed(2) + 'deg');
-    });
-    hero.addEventListener('pointerleave', function () {
-      portrait.style.setProperty('--p-y', '0deg');
-      portrait.style.setProperty('--p-x', '0deg');
     });
   }
 })();

@@ -2,7 +2,6 @@
    3D LAYER (js/scene.js + js/tilt.js)
    - .hero-scene: the WebGL canvas that sits behind the hero copy
    - work cards: 3D tilt + light sheen on hover (pointer devices only)
-   - hero portrait: gentle depth when the pointer moves
    Colours come from tokens.css only.
    ========================================================================== */
 
@@ -23,7 +22,7 @@
   opacity: 1;
 }
 
-/* copy and portrait stay above the canvas, fully readable and clickable */
+/* copy stays above the canvas, fully readable and clickable */
 .hero > .hero__main,
 .hero > .hero__foot {
   position: relative;
@@ -67,17 +66,9 @@
   opacity: 1;
 }
 
-/* ---- Hero portrait: depth -------------------------------------------------- */
-.hero__portrait site-portrait {
-  transform: perspective(1100px) rotateX(var(--p-x, 0deg)) rotateY(var(--p-y, 0deg));
-  transition: transform 500ms var(--ease);
-  will-change: transform;
-}
-
 /* ---- No 3D motion when asked, or on touch screens -------------------------- */
 @media (prefers-reduced-motion: reduce), (hover: none) {
-  .work-card__media,
-  .hero__portrait site-portrait {
+  .work-card__media {
     transform: none !important;
   }
   .work-card__sheen {

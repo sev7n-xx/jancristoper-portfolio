@@ -128,7 +128,7 @@ Everything lives in `js/projects.js` (read the comment at the top). Each project
 
 ## Resume
 
-`public/resume/jancristoper-paulasa-resume.pdf` is what the Download button serves (`RESUME_URL` in `js/experience-data.js`). Replace the file (same name) to update it. Keep it in step with the site: same project names, same tools, same roles, first person, and no team size.
+`public/resume/Jancristoper_Paulasa_Resume.pdf` is what the Download button serves (`RESUME_URL` in `js/experience-data.js`). Replace the file (same name) to update it. Keep it in step with the site: same project names, same tools, same roles, and every project written as solo work.
 
 ## 3D layer
 

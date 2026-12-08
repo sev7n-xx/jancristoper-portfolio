@@ -1,9 +1,8 @@
 /* ==========================================================================
    HERO: the opening screen.
 
-   Layout   full viewport height; copy on the left (7 columns), portrait on
-            the right (4 columns, from 1024px). Below that the portrait moves
-            above the heading at a smaller size.
+   Layout   full viewport height; copy on the left (7 columns), the 3D wireframe
+            (js/scene.js) anchoring the right side.
    Motion   js/hero.js adds .is-in once the fonts are ready. Until then the
             hidden start states below apply (only when JS is running: `.js`),
             so the page is never blank without JavaScript.
@@ -120,32 +119,13 @@
   margin-top: var(--space-4);
 }
 
-/* ---- Portrait ---------------------------------------------------------------- */
-
-.hero__portrait {
-  display: flex;
-  justify-content: flex-start;
-  order: -1; /* above the heading on small screens */
-  --portrait-max: 192px;
-}
-
-@media (min-width: 768px) {
-  .hero__portrait {
-    --portrait-max: 240px;
-  }
-}
+/* ---- Layout ------------------------------------------------------------------
+   The copy takes the left of the grid; the wireframe form drawn by js/scene.js
+   anchors the right side on its own (the portrait now lives in About only). */
 
 @media (min-width: 1024px) {
   .hero__grid > .hero__copy {
     grid-column: 1 / span 7;
-  }
-
-  .hero__grid > .hero__portrait {
-    grid-column: 9 / span 4;
-    justify-content: flex-end;
-    order: 0;
-    /* never taller than the space the hero actually has */
-    --portrait-max: min(100%, calc((100svh - 260px) * 0.8));
   }
 }
 
@@ -231,22 +211,12 @@ html:not(.js) .hero__clock {
   transition: transform 1000ms var(--ease) var(--d, 0ms);
 }
 
-/* The frame starts tucked behind the photo and slides out to its offset. */
-.js .hero .site-portrait__frame {
-  transform: translate(0, 0);
-  transition: transform 900ms var(--ease) 1500ms;
-}
-
 .hero.is-in [data-reveal] {
   opacity: 1;
 }
 
 .hero.is-in .hero__line-inner {
   transform: none;
-}
-
-.hero.is-in .site-portrait__frame {
-  transform: translate(var(--frame-offset), var(--frame-offset));
 }
 
 @media (prefers-reduced-motion: reduce) {

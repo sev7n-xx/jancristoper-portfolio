@@ -170,7 +170,6 @@
     // 'top':  moves with the distance scrolled from the top (hero only)
     var LAYERS = [
       { selector: '.hero__copy', k: -0.06, mode: 'top' },
-      { selector: '.hero__portrait', k: -0.12, mode: 'top' },
       { selector: '.about__portrait', k: -0.06, mode: 'view' },
       { selector: '.work-card__number', k: -0.08, mode: 'view' }
     ];

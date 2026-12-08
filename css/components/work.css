@@ -190,6 +190,39 @@
   color: var(--text-muted);
 }
 
+/* ---- Tech-stack tags and links --------------------------------------------- */
+.work-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-half) 0;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-card__tag {
+  color: var(--text-muted);
+  font-size: 0.6875rem; /* 11px */
+  letter-spacing: 0.12em;
+}
+
+.work-card__tag + .work-card__tag::before {
+  content: '\00b7';
+  margin-inline: 0.6em;
+  color: var(--steel);
+}
+
+.work-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.work-card__action {
+  font-size: var(--text-small);
+}
+
 /* ---- Cover cards ----------------------------------------------------------
    A plain colour cover with the whole screenshot framed in a window, centred.
    Nothing is cropped. Colours come from `cover` in js/projects.js. */

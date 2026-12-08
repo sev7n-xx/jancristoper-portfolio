@@ -1,5 +1,6 @@
 /* ==========================================================================
-   SERVICES AND TOOLKIT: the one file to edit for this section.
+   WHAT I BUILD AND TOOLKIT: the one file to edit for this section.
+   (Section label: "What I Build" in index.html. The data keeps its SERVICES name.)
 
    SERVICES   3 to 4 rows. Each has a name, one short line, and where the
               row's arrow leads (url, default '#contact').
@@ -7,8 +8,9 @@
               No logos, no levels, no percentages.
               Languages are what you write code in; Tools are the services and
               software you work with. Used in your own systems:
+                MRL OmniTrack       HTML, Tailwind CSS, JavaScript, Supabase, Node.js, SQLite
                 E-Barangay          HTML, CSS, JavaScript, Java, Supabase
-                Red Spartans Bulletin  HTML, CSS, JavaScript, Supabase
+                E-Barangay Desktop  Python, Tkinter
               Add a tool when you start using it for real; remove any you
               would not be comfortable being asked about.
    ========================================================================== */
@@ -16,17 +18,17 @@
 window.SERVICES = [
   {
     name: 'Website Design',
-    description: 'Clean, readable layouts that look right on a phone first and scale up from there.',
+    description: 'Responsive, accessible interfaces designed phone-first, in plain CSS or Tailwind CSS.',
     url: '#contact'
   },
   {
     name: 'Web Development',
-    description: 'Fast, accessible sites built with plain HTML, CSS and JavaScript, so they are easy to keep running.',
+    description: 'Front ends in plain JavaScript and back ends in Node.js, wired to Supabase and shipped on Netlify.',
     url: '#contact'
   },
   {
     name: 'Systems and Databases',
-    description: 'Request, record and tracking systems with a database behind them, from forms to office apps.',
+    description: 'Schemas, role-based access and approval workflows behind request forms, staff consoles and desktop apps.',
     url: '#contact'
   }
 ];
@@ -38,10 +40,10 @@ window.TOOLKIT = [
   },
   {
     title: 'Tools',
-    items: ['Supabase', 'Netlify', 'Node.js', 'Git', 'GitHub']
+    items: ['Supabase', 'Netlify', 'Node.js', 'SQLite', 'Tailwind CSS', 'Tkinter', 'Git', 'GitHub']
   },
   {
     title: 'Skills',
-    items: ['Responsive layout', 'Interface design', 'Database design', 'Working with a team']
+    items: ['Role-based access (RBAC)', 'REST APIs & SQL', 'Full-stack architecture', 'Interface design', 'Database design']
   }
 ];

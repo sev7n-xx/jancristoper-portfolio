@@ -22,7 +22,7 @@
    ========================================================================== */
 
 window.CONTACT = {
-  availability: 'Open to projects',
+  availability: 'Open to internships and junior roles',
   replyTime: 'Typically replies within 24 hours',
   // Sends the message through Formspree to the email set on your Formspree form.
   formEndpoint: 'https://formspree.io/f/meakjkwe',

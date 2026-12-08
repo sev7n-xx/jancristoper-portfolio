@@ -72,6 +72,7 @@
         var what = el('td', 'edu-row__what');
         what.appendChild(el('span', 'edu-row__name', r.title));
         if (r.place) what.appendChild(el('span', 'edu-row__place', r.place));
+        if (r.note) what.appendChild(el('span', 'edu-row__note', r.note));
         tr.appendChild(what);
         tb.appendChild(tr);
       });

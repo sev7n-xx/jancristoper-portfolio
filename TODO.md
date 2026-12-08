@@ -8,8 +8,8 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 3. **Résumé PDF**: re-exported without team size, with every project written as a course project. Check the "Open to internship opportunities" line in Profile and change it if it is not what you want.
 
 ## Project links and facts (js/projects.js, search "TODO")
-4. GitHub address for each of the 4 projects (empty buttons are hidden until filled).
-6. TechSpartan live link is a one-deploy Netlify address (`6ab61e5d...--techspartan.netlify.app`). Replace it with the site's main address if you have one.
+4. GitHub address for each of the 4 projects (the card's GitHub link and the case-study button both appear once an address is pasted in) (empty buttons are hidden until filled).
+6. TechSpartan live link now uses https://techspartan.netlify.app/ (as on your résumé). Confirm it loads.
 7. **E-Barangay Desktop: Java or Python?** Your brief said Java; the screens and résumé say Python + Tkinter, and that is what the site says. Confirm and correct `tools` if needed.
 8. Confirm the "What I built" line on each project is accurate and say more if you like (it is based only on what the site already said you did).
 9. E-Barangay results "2 Connected apps / 1 Shared database": confirm, or replace with numbers you can prove (e.g. how many document types). No results were added to the other projects because none were supplied.
@@ -22,5 +22,5 @@ Nothing below was invented. Each item is marked TODO in the code where it belong
 
 ## MRL OMNITRACK (added)
 14. Live site is set (https://mrl-omnitruck-bull.netlify.app/). Paste the GitHub address in js/projects.js (search "OMNITRACK"). An empty button stays hidden.
-15. Confirm the client name ("Mabuhay Regional Logistics"). If it is not a real client, change it to "Personal project".
+15. OmniTrack's client is now shown as "Academic project" (as on your résumé). Change it only if there is a real client.
 16. OMNITRACK screenshots are of the admin screens and sign-in. If you want driver-portal screenshots too (Home, My Trips), take them on your phone from the live site and add them as a `pair` in the Process list.

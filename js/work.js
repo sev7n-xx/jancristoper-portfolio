@@ -86,6 +86,28 @@
     link.appendChild(heading);
     link.appendChild(desc);
     card.appendChild(link);
+
+    // Tech-stack tags and external links sit outside the card link, so no link is nested in another.
+    if (p.stack && p.stack.length) {
+      var stack = el('ul', 'work-card__stack');
+      stack.setAttribute('aria-label', 'Tech stack');
+      p.stack.forEach(function (t) { stack.appendChild(el('li', 'work-card__tag label', t)); });
+      card.appendChild(stack);
+    }
+
+    var actions = (p.links || []).filter(function (l) { return l && l.url; });
+    if (actions.length) {
+      var row = el('div', 'work-card__links');
+      actions.forEach(function (l) {
+        var a = el('a', 'text-link work-card__action', l.label + ' \u2197');
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', l.label + ': ' + p.title + ' (opens in a new tab)');
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+    }
     grid.appendChild(card);
     cards.push(card);
   });
