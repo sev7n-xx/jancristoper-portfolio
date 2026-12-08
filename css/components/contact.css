@@ -233,10 +233,61 @@ textarea.field__input {
   }
 }
 
-/* ---- Social links --------------------------------------------------------- */
+/* ---- Social links ---------------------------------------------------------
+   A quiet row of icon + name links, sitting just under the last divider line. */
 .contact__socials {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-6);
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px; /* comfortable tap target */
+  color: var(--text);
+  font-size: var(--text-small);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease);
+}
+
+.social-link__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--slate);
+  transition: color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--navy);
+}
+
+.social-link:hover .social-link__icon,
+.social-link:focus-visible .social-link__icon {
+  color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.social-link:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---- Space between the form and the footer ---------------------------------
+   The section's own bottom padding is tightened, so the Send button sits a
+   balanced, compact distance above the dark footer. */
+.contact {
+  padding-bottom: var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .contact {
+    padding-bottom: var(--space-6);
+  }
 }

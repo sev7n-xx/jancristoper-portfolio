@@ -6,7 +6,7 @@
    certificate. Keep each description to one short line (about 90 characters)
    so it stays within two lines on a desktop.
 
-   EXPERIENCE   3 to 5 rows: years, role, company (or project), line.
+   EXPERIENCE   3 to 5 rows: years, role, project, line.
    EDUCATION_BLOCK   two small tables under the main one. Each has a title
                      and rows of: years, title, place (and an optional note line).
                      Swap "Coursework" for "Recognition" the day you have an

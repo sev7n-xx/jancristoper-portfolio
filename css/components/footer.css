@@ -14,7 +14,8 @@
   background: var(--surface); /* Midnight, from the section--midnight surface */
   color: var(--text);
   padding-top: var(--space-12);
-  padding-bottom: var(--space-6);
+  /* extra room at the very bottom, so "Back to top" clears the floating Netlify badge */
+  padding-bottom: calc(var(--space-6) + 56px);
 }
 
 /* ---- Top row --------------------------------------------------------------- */
@@ -55,15 +56,19 @@
   text-wrap: balance;
 }
 
-/* ---- Quick links: Steel Blue, tracked small caps, white on hover ---------- */
+/* ---- Quick links: crisp white, tracked small caps, above the watermark --- */
 .footer__links {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
 
 .footer__link {
-  color: var(--steel);
+  position: relative;
+  z-index: 2;
+  color: var(--white);
   transition: color var(--dur-base) var(--ease);
 }
 
@@ -87,6 +92,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
+}
+
+.footer__bottom .footer__link {
+  margin-right: var(--space-4);
 }
 
 .footer__legal {

@@ -277,6 +277,12 @@
   opacity: 0;
 }
 
+/* No lone dot floating over plain text and whitespace: the cursor only
+   appears as the link ring and the "View" disc. */
+.m-cursor:not([data-state='link']):not([data-state='view']) {
+  opacity: 0;
+}
+
 .m-cursor__dot {
   position: absolute;
   left: 0;
